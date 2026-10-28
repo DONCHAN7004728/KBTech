@@ -164,7 +164,7 @@ export default function Navbar() {
               to="/login"
               className="hidden rounded-full bg-cream px-5 py-2 text-sm font-semibold text-ink transition-colors hover:bg-mint md:block"
             >
-              Create account
+              Sign in
             </Link>
           )}
           <button
