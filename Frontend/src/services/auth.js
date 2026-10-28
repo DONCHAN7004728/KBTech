@@ -1,14 +1,14 @@
-// Thin client for the existing Upolabdhi auth backend.
+// Thin client for the existing Kanan Biotech PVT. LTD. auth backend.
 // Set VITE_AUTH_API_URL (e.g. https://your-backend.onrender.com) to connect it.
 const API_URL = (import.meta.env.VITE_AUTH_API_URL || "").replace(/\/$/, "");
-const STORAGE_KEY = "upolabdhi.session";
+const STORAGE_KEY = "kanan-biotech-pvt-ltd.session";
 
 export const isAuthConfigured = Boolean(API_URL);
 
 async function request(path, body) {
   if (!API_URL) {
     throw new Error(
-      "The sign-in service isn't connected yet. Add VITE_AUTH_API_URL to point at the Upolabdhi backend.",
+      "The sign-in service isn't connected yet. Add VITE_AUTH_API_URL to point at the Kanan Biotech PVT. LTD. backend.",
     );
   }
   let response;

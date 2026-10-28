@@ -6,7 +6,7 @@ import tailwindcss from "@tailwindcss/vite";
 // exactly like it does once deployed.
 function devApiRoutes() {
   return {
-    name: "upolabdhi-dev-api",
+    name: "kanan-biotech-pvt-ltd-dev-api",
     configureServer(server) {
       server.middlewares.use("/api/chat", async (req, res) => {
         try {

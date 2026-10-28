@@ -18,7 +18,7 @@ export default function Logo({ tone = "dark", to = "/", subtitle = true, onClick
     >
       <LogoMark tone={tone} className="size-9 transition-transform duration-500 group-hover:rotate-[-8deg]" />
       <span className="flex flex-col leading-none">
-        <span className={`text-[15px] font-bold tracking-tight ${textColor}`}>Kanan Biotech Pvt. Ltd.</span>
+        <span className={`text-[15px] font-bold tracking-tight ${textColor}`}>Kanan Biotech PVT. LTD.</span>
         {subtitle && (
           <span className={`mt-1 font-mono text-[9px] tracking-[0.16em] uppercase ${subColor}`}>
             Aquascience · Since 2024

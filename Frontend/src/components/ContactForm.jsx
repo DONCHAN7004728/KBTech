@@ -3,7 +3,7 @@ import { ArrowUpRight, Check, Copy, Mail, MessageCircle } from "lucide-react";
 import Field from "./auth/Field.jsx";
 import { useUI } from "../context/UIContext.jsx";
 
-export const CONTACT_EMAIL = "upolabdhi-kali@gmail.com";
+export const CONTACT_EMAIL = "info@kananbiotech.com";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const TOPICS = ["General question", "Feedback", "Bug report", "Partnership", "Account help"];
 

@@ -3,7 +3,7 @@ import { ArrowUpRight, Mail } from "lucide-react";
 import Logo from "./Logo.jsx";
 import { useUI } from "../context/UIContext.jsx";
 
-const EMAIL = "upolabdhi-kali@gmail.com";
+const EMAIL = "info@kananbiotech.com";
 
 export default function Footer() {
   const { openWorkspace, openChat } = useUI();
