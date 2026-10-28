@@ -29,21 +29,21 @@ export default function Loader({ onDone }) {
     <div
       role="status"
       aria-live="polite"
-      aria-label="Loading Kanan Biotech"
+      aria-label="Loading Kanan Biotech Pvt. Ltd."
       className={`fixed inset-0 z-[200] flex flex-col items-center justify-center bg-ink transition-[clip-path] duration-700 ease-[cubic-bezier(0.7,0,0.3,1)] ${
         leaving ? "[clip-path:inset(0_0_100%_0)]" : "[clip-path:inset(0_0_0_0)]"
       }`}
     >
       <div className="grid-lines absolute inset-0 opacity-60" aria-hidden="true" />
       <div className="relative flex flex-col items-center">
-        <p className="font-bangla text-6xl font-bold text-cream md:text-8xl">
-          {"KANAN".split("").map((ch, i) => (
+        <p className="max-w-[min(90vw,42rem)] text-center font-bangla text-4xl font-bold tracking-[-0.04em] text-cream md:text-7xl">
+          {"KANAN BIOTECH PVT. LTD.".split("").map((ch, i) => (
             <span
               key={i}
               className="pop-in inline-block"
               style={{ animationDelay: `${i * 70}ms` }}
             >
-              {ch}
+              {ch === " " ? "\u00a0" : ch}
             </span>
           ))}
         </p>
