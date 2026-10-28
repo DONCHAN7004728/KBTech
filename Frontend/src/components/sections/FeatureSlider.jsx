@@ -1,57 +1,15 @@
-import { BookOpenCheck, FileStack, Languages, Lock, Quote, ScrollText, Brain } from "lucide-react";
+import { Droplets, Fish, Globe2, HeartHandshake, Server, Sprout, Users } from "lucide-react";
 import Reveal from "../Reveal.jsx";
 import CardSlider from "../CardSlider.jsx";
 
 const FEATURES = [
-  {
-    icon: Quote,
-    tag: "Trust",
-    title: "Answers with receipts",
-    body: "Every reply links back to the exact page and passage it came from, so you can check it in a click.",
-    tone: "bg-ink text-cream",
-  },
-  {
-    icon: FileStack,
-    tag: "Scale",
-    title: "Long documents, no problem",
-    body: "Textbooks, theses and 200-page reports are chunked and indexed in the background while you keep working.",
-    tone: "bg-paper text-ink",
-  },
-  {
-    icon: Languages,
-    tag: "Language",
-    title: "English and বাংলা",
-    body: "Ask in the language you think in. Upolabdhi understands mixed Bengali and English material.",
-    tone: "bg-mint text-ink",
-  },
-  {
-    icon: Lock,
-    tag: "Privacy",
-    title: "Private by default",
-    body: "Your files are only searchable by you. Nothing is shared, and you can delete a document any time.",
-    tone: "bg-paper text-ink",
-  },
-  {
-    icon: BookOpenCheck,
-    tag: "Practice",
-    title: "Practise what you learned",
-    body: "Turn any chapter into quick questions and check your understanding against the source.",
-    tone: "bg-ink text-cream",
-  },
-  {
-    icon: ScrollText,
-    tag: "Focus",
-    title: "Summaries that keep context",
-    body: "Get the shape of a chapter in seconds, with each point still tied to where it appears.",
-    tone: "bg-amber text-ink",
-  },
-  {
-    icon: Brain,
-    tag: "Memory",
-    title: "A workspace that remembers",
-    body: "Pick up your thinking right where you left it, with previous questions and sources kept together.",
-    tone: "bg-paper text-ink",
-  },
+  { icon: Fish, tag: "Aquaculture", title: "Healthier fish", body: "Practical ideas for fish care, stock health and confident day-to-day farm decisions.", tone: "bg-ink text-cream" },
+  { icon: Droplets, tag: "Water", title: "Cleaner water", body: "Build better awareness around water quality and the aquatic environments fish depend on.", tone: "bg-paper text-ink" },
+  { icon: Sprout, tag: "Growth", title: "Sustainable aquafarms", body: "Support responsible growth with aquascience-led thinking and long-term care.", tone: "bg-mint text-ink" },
+  { icon: Server, tag: "Technology", title: "Reliable digital systems", body: "Server management keeps Kanan Biotech's digital services dependable and connected.", tone: "bg-paper text-ink" },
+  { icon: HeartHandshake, tag: "Community", title: "People-first support", body: "We connect farmers, partners and the wider aquaculture community through clear communication.", tone: "bg-ink text-cream" },
+  { icon: Globe2, tag: "Aquascience", title: "Built for aquatic life", body: "A focused company home for fish, aquafarm and aquatic ecosystem knowledge.", tone: "bg-amber text-ink" },
+  { icon: Users, tag: "Team", title: "Many skills, one mission", body: "Arindam Mondal and the Kanan Biotech team bring science, web and AI/ML together.", tone: "bg-paper text-ink" },
 ];
 
 export default function FeatureSlider() {
@@ -74,7 +32,7 @@ export default function FeatureSlider() {
 
         <Reveal className="mt-14" delay={150}>
           <CardSlider
-            label="Upolabdhi features"
+            label="Kanan Biotech focus areas"
             items={FEATURES}
             renderCard={(f, i) => {
               const Icon = f.icon;

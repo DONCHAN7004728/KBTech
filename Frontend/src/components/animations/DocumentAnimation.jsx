@@ -3,18 +3,18 @@ import PipelineFrame from "./PipelineFrame.jsx";
 import { Arrow, DocPage, FileCard, StageCaption, VectorCells, ease, makeClusters, makeVector, seg } from "./primitives.jsx";
 
 const STAGES = [
-  { label: "Document", duration: 2400 },
-  { label: "To PDF", duration: 3000 },
-  { label: "Parse", duration: 3200 },
-  { label: "Chunk", duration: 3400 },
-  { label: "Embed", duration: 3600 },
-  { label: "Vector space", duration: 4600 },
+  { label: "Water", duration: 2400 },
+  { label: "Fish", duration: 3000 },
+  { label: "Observe", duration: 3200 },
+  { label: "Analyse", duration: 3400 },
+  { label: "AI model", duration: 3600 },
+  { label: "Farm insight", duration: 4600 },
 ];
 
 const { centers, points } = makeClusters(11);
 
 const RIBBON =
-  "Entropy measures how many microscopic arrangements produce the same macroscopic state. A Carnot engine operating between two reservoirs sets the upper bound for efficiency.";
+  "Healthy fish depend on balanced water quality, careful feeding and regular observation. Kanan Biotech combines aquascience knowledge with AI-assisted guidance for better aquafarm decisions.";
 
 function DocumentScene({ t }) {
   const p = ease(seg(t, 0, 0.5));
@@ -192,21 +192,21 @@ function SpaceScene({ t }) {
 }
 
 const SCENES = [
-  { C: DocumentScene, eyebrow: "01 · Document", title: "Any file you study from" },
-  { C: ConvertScene, eyebrow: "02 · Normalise", title: "Converted to a clean PDF" },
-  { C: ParseScene, eyebrow: "03 · Parse", title: "Structure is understood" },
-  { C: ChunkScene, eyebrow: "04 · Chunk", title: "Sliding windows keep context" },
-  { C: EmbedScene, eyebrow: "05 · Embed", title: "Meaning becomes numbers" },
-  { C: SpaceScene, eyebrow: "06 · Vector space", title: "Similar ideas live close together" },
+  { C: DocumentScene, eyebrow: "01 · Water", title: "Observe the pond environment" },
+  { C: ConvertScene, eyebrow: "02 · Fish", title: "Track fish health and growth" },
+  { C: ParseScene, eyebrow: "03 · Observe", title: "Read the signals that matter" },
+  { C: ChunkScene, eyebrow: "04 · Analyse", title: "Connect water, feed and stock" },
+  { C: EmbedScene, eyebrow: "05 · AI model", title: "Our model learns aquaculture patterns" },
+  { C: SpaceScene, eyebrow: "06 · Farm insight", title: "Clear guidance for the next decision" },
 ];
 
 export default function DocumentAnimation() {
   return (
     <PipelineFrame
       theme="light"
-      title="upolabdhi / document → vectors"
+      title="Kanan Biotech / aquascience → AI insight"
       stages={STAGES}
-      label="Animated walkthrough: a document is converted to PDF, parsed, chunked with overlap, embedded and placed in a vector space where similar topics cluster."
+      label="Animated walkthrough: Kanan Biotech observes water and fish conditions, analyses aquaculture signals and turns them into practical AI-assisted farm guidance."
     >
       {(stage, t) => {
         const { C, eyebrow, title } = SCENES[stage];

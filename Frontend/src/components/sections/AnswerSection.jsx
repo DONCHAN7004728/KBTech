@@ -5,9 +5,9 @@ import AnswerAnimation from "../animations/AnswerAnimation.jsx";
 import { useUI } from "../../context/UIContext.jsx";
 
 const STATS = [
-  { value: "3", label: "Most relevant passages pulled for every question" },
-  { value: "100%", label: "Of answers carry a citation back to the page" },
-  { value: "2", label: "Languages understood — English and বাংলা" },
+  { value: "01", label: "Aquascience company built for real farm needs" },
+  { value: "360°", label: "Thinking across fish, water and operations" },
+  { value: "AI", label: "Technology supporting smarter decisions" },
 ];
 
 export default function AnswerSection() {
@@ -28,13 +28,12 @@ export default function AnswerSection() {
 
           <div className="order-1 lg:order-2 lg:col-span-5 lg:pt-6">
             <Reveal>
-              <p className="font-mono text-xs tracking-[0.2em] text-mint uppercase">How it answers / 03</p>
+              <p className="font-mono text-xs tracking-[0.2em] text-mint uppercase">Why Kanan Biotech / 03</p>
               <h2 className="mt-5 text-[clamp(2.25rem,5vw,4rem)] leading-[0.95] font-bold tracking-[-0.045em] text-balance">
-                Ask anything. Get answers <span className="text-mint">you can verify.</span>
+                Better aquaculture starts with <span className="text-mint">better questions.</span>
               </h2>
               <p className="mt-6 max-w-md leading-relaxed text-pretty text-cream/60">
-                Your question is matched against the passages in your documents. Only the closest ones are handed to
-                the model, so every answer stays grounded in what you actually uploaded.
+                Kanan Biotech PVT. LTD. is committed to responsible aquaculture, reliable fish care and accessible innovation for the people who keep aquatic life thriving.
               </p>
             </Reveal>
 
@@ -48,13 +47,13 @@ export default function AnswerSection() {
                 className="mt-9 flex items-center gap-2 rounded-2xl border border-cream/15 bg-ink p-2 pl-4 transition-colors focus-within:border-mint"
               >
                 <label htmlFor="try-question" className="sr-only">
-                  Ask the Upolabdhi assistant
+                  Talk to the Kanan Biotech team
                 </label>
                 <input
                   id="try-question"
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
-                  placeholder="Try: How does retrieval work?"
+                  placeholder="Ask about fish health, water quality or aquafarming"
                   className="min-w-0 flex-1 bg-transparent py-2 text-sm text-cream outline-none placeholder:text-cream/35 focus-visible:outline-none"
                 />
                 <button

@@ -17,8 +17,7 @@ export default function Footer() {
           <div className="md:col-span-5">
             <Logo />
             <p className="mt-6 max-w-sm text-pretty leading-relaxed text-cream/60">
-              A retrieval-augmented question answering system that reads your documents and answers with the
-              source right beside it.
+              Kanan Biotech PVT. LTD. is an aquascience company helping fish farmers and aquatic ecosystems thrive through knowledge, care and innovation.
             </p>
             <a
               href={`mailto:${EMAIL}`}
@@ -88,10 +87,10 @@ export default function Footer() {
         <Link
           to="/register"
           className="group mt-20 flex items-end justify-between gap-6 border-t border-cream/10 pt-10"
-          aria-label="Create your Upolabdhi account"
+          aria-label="Connect with Kanan Biotech"
         >
-          <span className="font-bangla text-[clamp(4rem,16vw,13rem)] font-bold leading-[0.85] tracking-tight text-cream transition-colors duration-500 group-hover:text-mint">
-            উপলব্ধি
+          <span className="text-[clamp(3.2rem,13vw,10rem)] font-bold leading-[0.85] tracking-[-0.06em] text-cream transition-colors duration-500 group-hover:text-mint">
+            KANAN
           </span>
           <span className="mb-4 grid size-14 shrink-0 place-items-center rounded-full bg-mint text-ink transition-transform duration-500 group-hover:rotate-45 md:size-20">
             <ArrowUpRight className="size-6 md:size-8" aria-hidden="true" />
@@ -99,8 +98,8 @@ export default function Footer() {
         </Link>
 
         <div className="mt-10 flex flex-col justify-between gap-3 font-mono text-[11px] tracking-wider text-cream/40 uppercase sm:flex-row">
-          <p>© {year} Upolabdhi · Understand more</p>
-          <p>Private by default · Built for curious minds</p>
+          <p>© {year} Kanan Biotech PVT. LTD. · Aquascience for a better tomorrow</p>
+          <p>Fish · Farms · Innovation</p>
         </div>
       </div>
     </footer>

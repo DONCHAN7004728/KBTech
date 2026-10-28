@@ -4,16 +4,16 @@ import { Arrow, StageCaption, VectorCells, ease, makeClusters, makeVector, seg }
 
 const STAGES = [
   { label: "Ask", duration: 3000 },
-  { label: "Embed query", duration: 2600 },
-  { label: "Search", duration: 3600 },
-  { label: "Retrieve", duration: 3200 },
+  { label: "Understand", duration: 2600 },
+  { label: "Compare", duration: 3600 },
+  { label: "Assess", duration: 3200 },
   { label: "Generate", duration: 3000 },
-  { label: "Answer", duration: 5200 },
+  { label: "Guide", duration: 5200 },
 ];
 
-const QUESTION = "Why can't a heat engine be 100% efficient?";
+const QUESTION = "How can I improve fish health in my pond?";
 const ANSWER =
-  "Because some heat must always be rejected to the cold reservoir. The second law says entropy can't decrease, so converting all heat into work is impossible. The best case is the Carnot limit: η = 1 − Tc / Th.";
+  "Start with regular checks of dissolved oxygen, temperature and water clarity. Review feeding habits and fish behaviour together, then make gradual changes that protect stock health and support sustainable aquafarm growth.";
 
 const { points } = makeClusters(11);
 const QUERY = { x: 70, y: 32 };
@@ -44,7 +44,7 @@ function AskScene({ t }) {
           </span>
         </div>
         <p className="mt-3 text-center font-mono text-[10px] tracking-wider text-cream/40 uppercase">
-          Searching inside · thermodynamics-notes.pdf
+          Reviewing water, fish and farm observations
         </p>
       </div>
     </div>
@@ -180,20 +180,20 @@ function AnswerScene({ t }) {
 }
 
 const SCENES = [
-  { C: AskScene, eyebrow: "01 · Ask", title: "You ask in plain language" },
-  { C: EmbedQueryScene, eyebrow: "02 · Embed", title: "The question becomes a vector too" },
-  { C: SearchScene, eyebrow: "03 · Search", title: "Find the closest passages" },
-  { C: RetrieveScene, eyebrow: "04 · Retrieve", title: "Top matches, ranked by similarity" },
-  { C: GenerateScene, eyebrow: "05 · Generate", title: "The model reads only your sources" },
-  { C: AnswerScene, eyebrow: "06 · Answer", title: "A clear answer, with citations" },
+  { C: AskScene, eyebrow: "01 · Ask", title: "Ask about your aquafarm" },
+  { C: EmbedQueryScene, eyebrow: "02 · Understand", title: "The AI model understands your question" },
+  { C: SearchScene, eyebrow: "03 · Compare", title: "Compare fish and water signals" },
+  { C: RetrieveScene, eyebrow: "04 · Assess", title: "Assess the strongest farm indicators" },
+  { C: GenerateScene, eyebrow: "05 · Generate", title: "Our model turns signals into guidance" },
+  { C: AnswerScene, eyebrow: "06 · Guide", title: "A clear next step for healthier fish" },
 ];
 
 export default function AnswerAnimation() {
   return (
     <PipelineFrame
-      title="upolabdhi / question → answer"
+      title="Kanan Biotech / question → farm guidance"
       stages={STAGES}
-      label="Animated walkthrough: a question is embedded, the closest passages are found by similarity search, retrieved, and a language model writes an answer with citations."
+      label="Animated walkthrough: a farm question is understood, fish and water signals are compared, and Kanan Biotech's AI model creates practical guidance."
     >
       {(stage, t) => {
         const { C, eyebrow, title } = SCENES[stage];

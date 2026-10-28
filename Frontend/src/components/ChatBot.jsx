@@ -8,14 +8,14 @@ const GREETING = {
   id: "greeting",
   role: "assistant",
   content:
-    "Hi! I'm the Upolabdhi assistant. Ask me how RAG works, how to use the Workspace, or anything about getting grounded answers from your documents.",
+    "Hi! I'm the Kanan Biotech assistant. Ask me about our fish, aquafarm and aquascience work, our founder Arindam Mondal, or the people who build and manage this company.",
 };
 
 const SUGGESTIONS = [
-  "What is RAG, simply?",
-  "How do I upload a PDF?",
-  "Are my documents private?",
-  "How are sources cited?",
+  "What does Kanan Biotech do?",
+  "Tell me about your fish and aqua farm work",
+  "Who founded Kanan Biotech?",
+  "Who manages the website and AI/ML work?", 
 ];
 
 function renderInline(text) {
@@ -156,9 +156,9 @@ export default function ChatBot() {
             <button type="button" onClick={() => setChatOpen(true)} className="flex gap-3 text-left">
               <LogoMark tone="light" className="size-8 shrink-0" />
               <span>
-                <span className="block text-sm font-semibold">Upolabdhi</span>
+                <span className="block text-sm font-semibold">Kanan Biotech</span>
                 <span className="mt-0.5 block text-sm leading-snug text-ink/60">
-                  Hi! Any questions about how Upolabdhi reads your documents?
+                  Have a question about fish farming or our aquaculture solutions?
                 </span>
               </span>
             </button>
@@ -167,7 +167,7 @@ export default function ChatBot() {
       )}
 
       <section
-        aria-label="Upolabdhi assistant"
+        aria-label="Kanan Biotech assistant"
         aria-hidden={!chatOpen}
         inert={!chatOpen}
         className={`fixed z-[60] flex flex-col overflow-hidden bg-paper text-ink shadow-[0_40px_120px_-30px_rgba(0,0,0,0.6)] transition-all duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] max-sm:inset-0 sm:right-6 sm:bottom-24 sm:h-[min(640px,calc(100dvh-8rem))] sm:w-[400px] sm:rounded-[26px] sm:border sm:border-ink/10 md:right-8 md:bottom-28 ${
@@ -182,7 +182,7 @@ export default function ChatBot() {
             <span className="absolute -right-0.5 -bottom-0.5 size-3 rounded-full border-2 border-paper bg-emerald" />
           </div>
           <div className="min-w-0 flex-1">
-            <h2 className="text-[15px] font-semibold tracking-tight">Upolabdhi assistant</h2>
+            <h2 className="text-[15px] font-semibold tracking-tight">Kanan Biotech assistant</h2>
             <p className="text-xs text-ink/50">{busy ? "Thinking…" : "Online · usually replies instantly"}</p>
           </div>
           <button
