@@ -1,2 +1,5 @@
-onlyBuiltDependencies:
-  - sharp
+pmOnFail: ignore
+
+minimumReleaseAgeExclude:
+  - '@next/*'
+  - next
