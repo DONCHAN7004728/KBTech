@@ -8,14 +8,14 @@ const GREETING = {
   id: "greeting",
   role: "assistant",
   content:
-    "Hi! I'm the Kanan Biotech assistant. Ask me about our aquaculture solutions, fish farming, aqua farm support, or the team behind Kanan Biotech Pvt. Ltd.",
+    "Hi! I'm the Kanan Biotech assistant. Ask me about our fish, aquafarm and aquascience work, our founder Arindam Mondal, or the people who build and manage this company.",
 };
 
 const SUGGESTIONS = [
   "What does Kanan Biotech do?",
-  "Tell me about your aquaculture solutions",
+  "Tell me about your fish and aqua farm work",
   "Who founded Kanan Biotech?",
-  "How can I contact the team?",
+  "Who manages the website and AI/ML work?", 
 ];
 
 function renderInline(text) {

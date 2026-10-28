@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const STEPS = ["Reading", "Chunking", "Embedding", "Understanding"];
+const STEPS = ["Preparing", "Connecting", "Growing", "Welcome"];
 
 export default function Loader({ onDone }) {
   const [progress, setProgress] = useState(0);

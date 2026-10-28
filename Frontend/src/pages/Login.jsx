@@ -39,9 +39,9 @@ export default function Login() {
 
   return (
     <AuthShell mode="login">
-      <p className="font-mono text-[11px] tracking-[0.22em] text-ink/45 uppercase">Welcome back</p>
-      <h1 className="mt-2 text-3xl font-bold tracking-[-0.03em] text-ink md:text-4xl">Good to have you here.</h1>
-      <p className="mt-2 text-sm text-ink/55">Pick up your thinking right where you left it.</p>
+      <p className="font-mono text-[11px] tracking-[0.22em] text-ink/45 uppercase">Kanan Biotech member access</p>
+      <h1 className="mt-2 text-3xl font-bold tracking-[-0.03em] text-ink md:text-4xl">Welcome to Kanan Biotech.</h1>
+      <p className="mt-2 text-sm text-ink/55">Sign in to explore aquaculture knowledge, farm support and company updates.</p>
 
       <form onSubmit={onSubmit} noValidate className="mt-8 space-y-5">
         <Field
@@ -100,7 +100,7 @@ export default function Login() {
         </button>
 
         <p className="text-center text-sm text-ink/55">
-          New to <span className="font-bangla font-semibold">উপলব্ধি</span>?{" "}
+          New to Kanan Biotech?{" "}
           <Link to="/register" className="font-semibold text-ink hover:text-emerald">
             Create an account
           </Link>

@@ -4,7 +4,7 @@ import { ArrowUpRight, Check, X } from "lucide-react";
 import { useUI } from "../context/UIContext.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 
-const POINTS = ["Upload study files", "Ask grounded questions", "See the source beside every answer"];
+const POINTS = ["Explore fish and aquafarm knowledge", "Connect with Kanan Biotech", "Discover practical aquascience support"];
 
 export default function WorkspaceModal() {
   const { workspaceOpen, closeWorkspace } = useUI();
@@ -82,7 +82,7 @@ export default function WorkspaceModal() {
                   onClick={() => go("/login")}
                   className="group inline-flex items-center gap-3 rounded-xl bg-ink px-6 py-4 font-semibold text-cream transition-colors hover:bg-emerald"
                 >
-                  Try Upolabdhi
+                  Explore Kanan Biotech
                   <ArrowUpRight className="size-4 transition-transform group-hover:rotate-45" aria-hidden="true" />
                 </button>
                 <button

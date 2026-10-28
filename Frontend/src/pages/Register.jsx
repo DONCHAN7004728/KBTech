@@ -143,9 +143,9 @@ export default function Register() {
 
   return (
     <AuthShell mode="register">
-      <p className="font-mono text-[11px] tracking-[0.22em] text-ink/45 uppercase">Start with a clean slate</p>
-      <h1 className="mt-2 text-3xl font-bold tracking-[-0.03em] text-ink md:text-4xl">Make your space.</h1>
-      <p className="mt-2 text-sm text-ink/55">A private home for everything you want to understand better.</p>
+      <p className="font-mono text-[11px] tracking-[0.22em] text-ink/45 uppercase">Join Kanan Biotech</p>
+      <h1 className="mt-2 text-3xl font-bold tracking-[-0.03em] text-ink md:text-4xl">Create your account.</h1>
+      <p className="mt-2 text-sm text-ink/55">Stay connected with our aquascience, fish farming and aqua farm community.</p>
 
       <form onSubmit={onRegister} noValidate className="mt-7 space-y-4">
         <Field label="Your name" autoComplete="name" placeholder="Aarav Sen" value={form.name} onChange={set("name")} error={errors.name} />

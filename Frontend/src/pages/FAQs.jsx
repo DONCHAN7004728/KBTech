@@ -11,43 +11,33 @@ const FAQS = [
   },
   {
     cat: "Basics",
-    q: "What does RAG mean?",
-    a: "Retrieval-Augmented Generation. Instead of answering from general knowledge, the system first retrieves the most relevant passages from your documents, then a language model writes the answer using only those passages.",
+    q: "What makes Kanan Biotech different?",
+    a: "We bring aquascience, fish and aquafarm understanding together with dependable digital systems and practical support for aquatic communities.",
   },
   {
-    cat: "Basics",
-    q: "How is this different from a normal chatbot?",
-    a: "A normal chatbot answers from what it learned during training, which may be outdated or not match your syllabus. Upolabdhi answers from your files and shows you exactly which page each part of the answer came from.",
+    cat: "Aquaculture",
+    q: "What does Kanan Biotech work on?",
+    a: "Our work focuses on fish, aquafarms, aquatic ecosystems, aquascience and technology-led solutions for sustainable growth.",
   },
   {
-    cat: "Documents",
-    q: "Which file types can I upload?",
-    a: "PDFs work best. Word documents, slides and plain text are converted to PDF first so every file is processed the same way.",
+    cat: "Aquaculture",
+    q: "Who founded Kanan Biotech?",
+    a: "Kanan Biotech PVT. LTD. was founded by Arindam Mondal.",
   },
   {
-    cat: "Documents",
-    q: "Is there a size limit?",
-    a: "Long documents such as textbooks are supported. Larger files take a little longer to index because every page is parsed, chunked and embedded before you can search it.",
+    cat: "Team",
+    q: "Who works on the website and AI/ML?",
+    a: "Arpan Patra, Kaushik Das, Lokenath Banarhee and Sayan Das work across server management, web development and AI/ML.",
   },
   {
-    cat: "Documents",
-    q: "Does it understand Bengali?",
-    a: "Yes. Upolabdhi is designed for English and বাংলা material, including documents that mix both languages.",
+    cat: "Company",
+    q: "What is Kanan Biotech's mission?",
+    a: "We aim to support healthier aquatic life through informed fish care, responsible aquafarm growth, cleaner water and dependable technology.",
   },
   {
-    cat: "Answers",
-    q: "How do I know an answer is correct?",
-    a: "Every answer includes citations to the pages it used. Click a citation to see the original passage side by side, so you can verify it yourself.",
-  },
-  {
-    cat: "Answers",
-    q: "What if the answer isn't in my documents?",
-    a: "The assistant will tell you it couldn't find it in your sources rather than guessing. You can then upload more material or rephrase your question.",
-  },
-  {
-    cat: "Privacy",
-    q: "Are my documents private?",
-    a: "Yes. Your files are only searchable by your account and are never shared with other users. You can delete a document at any time.",
+    cat: "Company",
+    q: "How can I contact the team?",
+    a: "Use the Contact us page to share your question, partnership idea or aquaculture requirement with Kanan Biotech.",
   },
   {
     cat: "Account",
@@ -74,7 +64,7 @@ export default function FAQs() {
   return (
     <>
       <PageHeader eyebrow="FAQs" title="Questions," accent="answered.">
-        Everything you need to know about how Upolabdhi reads, retrieves and answers.
+        Learn more about Kanan Biotech PVT. LTD., our aquascience work, our team and our vision for aquatic life.
       </PageHeader>
 
       <section className="bg-cream py-20 text-ink md:py-28">
@@ -167,7 +157,7 @@ export default function FAQs() {
           <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-[26px] bg-ink p-8 text-cream md:flex-row md:items-center">
             <div>
               <h2 className="text-2xl font-bold tracking-tight">Still curious?</h2>
-              <p className="mt-1 text-cream/60">The assistant can answer anything else about Upolabdhi.</p>
+              <p className="mt-1 text-cream/60">The Kanan Biotech assistant can help with company and aquaculture questions.</p>
             </div>
             <button
               type="button"
