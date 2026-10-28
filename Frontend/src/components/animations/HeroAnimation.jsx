@@ -3,11 +3,11 @@ import PipelineFrame from "./PipelineFrame.jsx";
 import { Arrow, DocPage, FileCard, StageCaption, VectorCells, clamp, ease, makeVector, seg } from "./primitives.jsx";
 
 const STAGES = [
-  { label: "Upload", duration: 3000 },
-  { label: "Display", duration: 2600 },
-  { label: "Extract", duration: 3600 },
-  { label: "Chunk", duration: 3400 },
-  { label: "Embed", duration: 4200 },
+  { label: "Observe", duration: 3000 },
+  { label: "Water", duration: 2600 },
+  { label: "Fish health", duration: 3600 },
+  { label: "Analyse", duration: 3400 },
+  { label: "AI guidance", duration: 4200 },
 ];
 
 const EXTRACTED =
@@ -27,9 +27,9 @@ function Upload({ t }) {
     <div className="flex h-full flex-col items-center justify-center px-6">
       <div className="relative flex w-full max-w-md flex-col items-center rounded-3xl border-2 border-dashed border-mint/40 bg-mint/[0.03] px-6 py-10">
         <UploadCloud className="size-9 text-mint" aria-hidden="true" />
-        <p className="mt-3 text-sm text-cream/60">Drop a PDF to start</p>
+        <p className="mt-3 text-sm text-cream/60">Add pond observations to start</p>
         <FileCard
-          name="thermodynamics-notes.pdf"
+          name="pond-observations.csv"
           meta={`2.4 MB · ${Math.round(progress * 100)}% uploaded`}
           className="mt-6 w-full max-w-xs"
           style={{ transform: `translateY(${(1 - drop) * -90}px)`, opacity: drop }}
@@ -130,8 +130,8 @@ function Embed({ t }) {
           <Database className="size-5" aria-hidden="true" />
         </span>
         <div>
-          <p className="text-sm font-semibold text-cream">Vector index</p>
-          <p className="font-mono text-[11px] text-mint tabular-nums">{stored} / 128 vectors stored</p>
+          <p className="text-sm font-semibold text-cream">AI model insight</p>
+          <p className="font-mono text-[11px] text-mint tabular-nums">{stored} / 128 signals assessed</p>
         </div>
       </div>
     </div>
@@ -139,19 +139,19 @@ function Embed({ t }) {
 }
 
 const SCENES = [
-  { C: Upload, eyebrow: "01 · Upload", title: "Your PDF enters the workspace" },
-  { C: Display, eyebrow: "02 · Display", title: "We render and inspect every page" },
-  { C: Extract, eyebrow: "03 · Extract", title: "Text is pulled out, line by line" },
-  { C: Chunk, eyebrow: "04 · Chunk", title: "Split into overlapping passages" },
-  { C: Embed, eyebrow: "05 · Embed", title: "Each passage becomes a vector" },
+  { C: Upload, eyebrow: "01 · Observe", title: "Pond observations enter the model" },
+  { C: Display, eyebrow: "02 · Water", title: "Review the conditions around fish" },
+  { C: Extract, eyebrow: "03 · Fish health", title: "Important signals are highlighted" },
+  { C: Chunk, eyebrow: "04 · Analyse", title: "Connect feeding, water and stock" },
+  { C: Embed, eyebrow: "05 · AI guidance", title: "The model finds useful patterns" },
 ];
 
 export default function HeroAnimation() {
   return (
     <PipelineFrame
-      title="upolabdhi / ingest pipeline"
+      title="Kanan Biotech / aquafarm signals"
       stages={STAGES}
-      label="Animated walkthrough: a PDF is uploaded, displayed, its text extracted, split into chunks and converted into vector embeddings."
+      label="Animated walkthrough: farm observations are gathered, fish and water signals are analysed, and Kanan Biotech's AI model provides practical guidance."
     >
       {(stage, t) => {
         const { C, eyebrow, title } = SCENES[stage];
