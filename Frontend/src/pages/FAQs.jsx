@@ -6,8 +6,8 @@ import { useUI } from "../context/UIContext.jsx";
 const FAQS = [
   {
     cat: "Basics",
-    q: "What is Upolabdhi?",
-    a: "Upolabdhi (উপলব্ধি) is a question answering system built on Retrieval-Augmented Generation (RAG). You upload your documents, ask questions in plain language and get answers grounded in — and cited from — your own material.",
+    q: "What is Kanan Biotech?",
+    a: "Kanan Biotech PVT. LTD. is an aquascience company focused on fish, aquafarms, aquatic ecosystems and technology-led solutions for sustainable growth.",
   },
   {
     cat: "Basics",

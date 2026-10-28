@@ -6,8 +6,8 @@ import { useUI } from "../context/UIContext.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 
 const ABOUT_LINKS = [
-  { to: "/about", label: "About us", hint: "Mission, team and how RAG works" },
-  { to: "/contact", label: "Contact us", hint: "Questions, feedback, partnerships" },
+  { to: "/about", label: "About us", hint: "Our mission, team and aquascience" },
+  { to: "/contact", label: "Contact us", hint: "Questions, partnerships and support" },
 ];
 
 const linkBase =

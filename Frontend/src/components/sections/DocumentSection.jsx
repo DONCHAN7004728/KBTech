@@ -2,9 +2,9 @@ import Reveal from "../Reveal.jsx";
 import DocumentAnimation from "../animations/DocumentAnimation.jsx";
 
 const STEPS = [
-  { n: "01", title: "Normalise", body: "Word, slides or notes are converted to a clean PDF so every file is read the same way." },
-  { n: "02", title: "Parse & chunk", body: "Headings, paragraphs and examples are detected, then split into overlapping passages that keep context." },
-  { n: "03", title: "Embed & index", body: "Each passage becomes a vector — a numeric fingerprint of its meaning — stored in a searchable index." },
+  { n: "01", title: "Observe", body: "We study water, stock and farm conditions to understand what your aquatic system needs." },
+  { n: "02", title: "Advise", body: "Our team turns aquaculture knowledge into practical guidance for healthier fish and better yields." },
+  { n: "03", title: "Improve", body: "With responsible methods and smart technology, we help aquafarms grow sustainably over time." },
 ];
 
 export default function DocumentSection() {
@@ -14,13 +14,12 @@ export default function DocumentSection() {
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             <Reveal>
-              <p className="font-mono text-xs tracking-[0.2em] text-emerald uppercase">How it reads / 02</p>
+              <p className="font-mono text-xs tracking-[0.2em] text-emerald uppercase">What we do / 02</p>
               <h2 className="mt-5 text-[clamp(2.25rem,5vw,4rem)] leading-[0.95] font-bold tracking-[-0.045em] text-balance">
-                From any document to a <span className="text-emerald">map of meaning.</span>
+                From healthy stock to a <span className="text-emerald">stronger aquafarm.</span>
               </h2>
               <p className="mt-6 max-w-md leading-relaxed text-pretty text-ink/60">
-                Before you ask a single question, Upolabdhi has already organised your material by what it means —
-                not just by the words it uses.
+                We connect field experience, aquaculture research and practical technology to help farmers make better decisions for fish health, water quality and farm productivity.
               </p>
             </Reveal>
 

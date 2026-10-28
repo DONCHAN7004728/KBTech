@@ -3,7 +3,7 @@ import Marquee from "../Marquee.jsx";
 import HeroAnimation from "../animations/HeroAnimation.jsx";
 import { useUI } from "../../context/UIContext.jsx";
 
-const TICKER = ["Upload", "Read", "Ask", "Retrieve", "Understand", "Remember", "Practise"];
+const TICKER = ["Fish health", "Aquafarm", "Water quality", "Research", "Sustainability", "Innovation", "Aquascience"];
 
 export default function Hero() {
   const { openWorkspace, openChat } = useUI();
@@ -28,15 +28,15 @@ export default function Hero() {
               <span className="pulse-ring absolute inset-0 rounded-full bg-mint" />
               <span className="relative size-2 rounded-full bg-mint" />
             </span>
-            RAG question answering / 01
+            Aquascience & aquafarm solutions / 01
           </p>
 
           <h1 className="mt-6 text-[clamp(2.75rem,8vw,5.75rem)] leading-[0.92] font-bold tracking-[-0.05em] text-balance">
             <span className="pop-in block" style={{ animationDelay: "80ms" }}>
-              Turn every document into a
+              Growing healthier aquatic life
             </span>
             <span className="pop-in block text-mint" style={{ animationDelay: "180ms" }}>
-              conversation.
+              through science.
             </span>
           </h1>
 
@@ -44,9 +44,7 @@ export default function Hero() {
             className="pop-in mt-7 max-w-xl text-lg leading-relaxed text-pretty text-cream/65"
             style={{ animationDelay: "280ms" }}
           >
-            <span className="font-bangla font-semibold text-cream">উপলব্ধি</span> reads your PDFs and notes, finds the
-            passages that matter and answers your questions with the source right beside it — built to help you
-            understand, not just search.
+            Kanan Biotech PVT. LTD. brings practical aquascience to fish farmers, aquaculture teams and aquatic life enthusiasts — combining research, responsible farming and AI-powered innovation.
           </p>
 
           <div className="pop-in mt-9 flex flex-wrap items-center gap-4" style={{ animationDelay: "380ms" }}>
@@ -55,7 +53,7 @@ export default function Hero() {
               onClick={openWorkspace}
               className="group inline-flex h-14 items-center gap-4 rounded-2xl bg-mint pr-5 pl-7 font-semibold text-ink shadow-[0_20px_50px_-15px_rgba(95,242,176,0.6)] transition-all hover:bg-mint-soft active:scale-[0.97]"
             >
-              Start learning
+              Explore our work
               <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:rotate-45" aria-hidden="true" />
             </button>
             <button
@@ -66,12 +64,12 @@ export default function Hero() {
               <span className="grid size-11 place-items-center rounded-full border border-cream/20 transition-colors group-hover:border-mint group-hover:bg-mint group-hover:text-ink">
                 <Play className="size-4 fill-current" aria-hidden="true" />
               </span>
-              Ask the assistant
+              Talk to our team
             </button>
           </div>
 
           <ul className="pop-in mt-9 flex flex-wrap gap-x-6 gap-y-2 text-sm text-cream/55" style={{ animationDelay: "460ms" }}>
-            {["Context-aware answers", "Cited sources", "Private by default"].map((s) => (
+            {["Fish & aquafarm focused", "Science-led solutions", "Built for sustainable growth"].map((s) => (
               <li key={s} className="flex items-center gap-2">
                 <Check className="size-4 text-mint" aria-hidden="true" />
                 {s}

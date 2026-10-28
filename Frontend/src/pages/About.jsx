@@ -33,10 +33,9 @@ const VALUES = [
 export default function About() {
   return (
     <>
-      <PageHeader eyebrow="About us" title="We build tools for" accent="understanding more.">
-        <span className="font-bangla font-semibold text-cream">উপলব্ধি</span> (Upolabdhi) means
-        &ldquo;realisation&rdquo; — the moment something finally makes sense. We&apos;re building a question answering
-        system that helps you reach that moment faster, using your own material.
+      <PageHeader eyebrow="About Kanan Biotech" title="We grow a future" accent="rooted in science.">
+        Kanan Biotech PVT. LTD. is an aquascience company for fish, aquafarms and aquatic ecosystems — built by
+        Arindam Mondal with a team bringing together web development, server management and AI/ML expertise.
       </PageHeader>
 
       <section className="bg-cream py-24 text-ink md:py-32">
@@ -45,17 +44,17 @@ export default function About() {
             <Reveal className="lg:col-span-5">
               <p className="font-mono text-xs tracking-[0.2em] text-emerald uppercase">Our mission</p>
               <h2 className="mt-5 text-[clamp(2rem,4.5vw,3.5rem)] leading-[0.98] font-bold tracking-[-0.045em] text-balance">
-                Search finds words. We want you to find <span className="text-emerald">meaning.</span>
+                Better care creates <span className="text-emerald">better aquatic life.</span>
               </h2>
             </Reveal>
             <Reveal delay={100} className="space-y-5 text-lg leading-relaxed text-ink/65 lg:col-span-6 lg:col-start-7">
               <p>
-                Students spend hours scrolling through PDFs looking for one paragraph. Generic chatbots answer
-                confidently — but not from the textbook your exam is based on.
+                Arindam Mondal founded Kanan Biotech PVT. LTD. with a simple belief: aquaculture can be more informed,
+                more responsible and more rewarding for everyone involved.
               </p>
               <p>
-                Upolabdhi sits in between. It uses Retrieval-Augmented Generation to read only what you give it, find
-                the right passages and explain them in plain language, always with the source attached.
+                Our work brings together fish and aquafarm knowledge, server management, web development and AI/ML
+                to create practical solutions for healthier stock, cleaner water and sustainable growth.
               </p>
             </Reveal>
           </div>

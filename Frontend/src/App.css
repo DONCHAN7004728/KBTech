@@ -1,4 +1,25 @@
-/* Shared visual effects and keyframes for Upolabdhi */
+/* Shared visual effects and keyframes for Kanan Biotech */
+
+html {
+  overflow-x: hidden;
+}
+
+@media (max-width: 640px) {
+  .reveal {
+    transform: translateY(18px);
+    transition-duration: 0.7s;
+  }
+
+  .grid-lines,
+  .grid-lines-dark {
+    background-size: 40px 40px;
+  }
+
+  .marquee-track,
+  .marquee-track-slow {
+    animation-duration: 55s;
+  }
+}
 
 .grain::after {
   content: "";

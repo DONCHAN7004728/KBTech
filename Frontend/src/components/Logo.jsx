@@ -20,14 +20,14 @@ export default function Logo({ tone = "dark", to = "/", subtitle = true, onClick
       to={to}
       onClick={onClick}
       className="group flex items-center gap-3"
-      aria-label="উপলব্ধি Upolabdhi — home"
+      aria-label="Kanan Biotech — home"
     >
       <LogoMark tone={tone} className="size-9 transition-transform duration-500 group-hover:rotate-[-8deg]" />
       <span className="flex flex-col leading-none">
-        <span className={`font-bangla text-xl font-bold ${textColor}`}>উপলব্ধি</span>
+        <span className={`text-[15px] font-bold tracking-tight ${textColor}`}>Kanan Biotech</span>
         {subtitle && (
-          <span className={`mt-1 font-mono text-[9px] tracking-[0.22em] uppercase ${subColor}`}>
-            Understand more
+          <span className={`mt-1 font-mono text-[9px] tracking-[0.16em] uppercase ${subColor}`}>
+            Aquascience · Since 2024
           </span>
         )}
       </span>
