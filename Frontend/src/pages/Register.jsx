@@ -143,7 +143,7 @@ export default function Register() {
 
   return (
     <AuthShell mode="register">
-      <p className="font-mono text-[11px] tracking-[0.22em] text-ink/45 uppercase">Join Kanan Biotech</p>
+      <p className="font-mono text-[11px] tracking-[0.22em] text-ink/45 uppercase">Join KBTech</p>
       <h1 className="mt-2 text-3xl font-bold tracking-[-0.03em] text-ink md:text-4xl">Create your account.</h1>
       <p className="mt-2 text-sm text-ink/55">Stay connected with our aquascience, fish farming and aqua farm community.</p>
 

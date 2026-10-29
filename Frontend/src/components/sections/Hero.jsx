@@ -44,7 +44,7 @@ export default function Hero() {
             className="pop-in mt-6 max-w-xl text-base leading-relaxed text-pretty text-cream/65 sm:mt-7 sm:text-lg"
             style={{ animationDelay: "280ms" }}
           >
-            Kanan Biotech Pvt. Ltd. brings practical aquascience to fish farmers, aquaculture teams and aquatic life enthusiasts — combining research, responsible farming and AI-powered innovation.
+            KBTech PVT. LTD. brings practical aquascience to fish farmers, aquaculture teams and aquatic life enthusiasts — combining research, responsible farming and AI-powered innovation.
           </p>
 
           <div className="pop-in mt-8 flex flex-col items-stretch gap-3 min-[390px]:flex-row min-[390px]:items-center min-[390px]:gap-4 sm:mt-9" style={{ animationDelay: "380ms" }}>

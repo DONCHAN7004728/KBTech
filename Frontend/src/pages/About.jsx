@@ -4,16 +4,16 @@ import Reveal from "../components/Reveal.jsx";
 import ContactForm from "../components/ContactForm.jsx";
 
 const TEAM = [
-  { icon: Users, title: "Founded by Arindam Mondal", body: "Kanan Biotech PVT. LTD. was created to support healthier fish, stronger aquafarms and responsible aquatic growth." },
+  { icon: Users, title: "Founded by Arindam Mondal", body: "KBTech PVT. LTD. was created to support healthier fish, stronger aquafarms and responsible aquatic growth." },
   { icon: Server, title: "Server management", body: "Arpan Patra helps keep the company website and digital services reliable, available and ready to serve the aquaculture community." },
-  { icon: Globe2, title: "Web and AI/ML development", body: "Arpan Patra, Kaushik Das, Lokenath Banarhee and Sayan Das contribute to the web development and AI/ML work behind Kanan Biotech." },
+  { icon: Globe2, title: "Web and AI/ML development", body: "Arpan Patra, Kaushik Das, Lokenath Banarhee and Sayan Das contribute to the web development and AI/ML work behind KBTech." },
 ];
 
 export default function About() {
   return (
     <>
-      <PageHeader eyebrow="About Kanan Biotech" title="We grow a future" accent="rooted in science.">
-        Kanan Biotech PVT. LTD. is an aquascience company for fish, aquafarms and aquatic ecosystems — built by
+      <PageHeader eyebrow="About KBTech" title="We grow a future" accent="rooted in science.">
+        KBTech PVT. LTD. is an aquascience company for fish, aquafarms and aquatic ecosystems — built by
         Arindam Mondal with a team bringing together web development, server management and AI/ML expertise.
       </PageHeader>
 
@@ -28,7 +28,7 @@ export default function About() {
             </Reveal>
             <Reveal delay={100} className="space-y-5 text-lg leading-relaxed text-ink/65 lg:col-span-6 lg:col-start-7">
               <p>
-                Arindam Mondal founded Kanan Biotech PVT. LTD. with a simple belief: aquaculture can be more informed,
+                Arindam Mondal founded KBTech PVT. LTD. with a simple belief: aquaculture can be more informed,
                 more responsible and more rewarding for everyone involved.
               </p>
               <p>
@@ -43,7 +43,7 @@ export default function About() {
       <section className="bg-ink-2 py-24 text-cream md:py-32">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <Reveal>
-            <p className="font-mono text-xs tracking-[0.2em] text-mint uppercase">The people behind Kanan</p>
+            <p className="font-mono text-xs tracking-[0.2em] text-mint uppercase">The people behind KBTech</p>
             <h2 className="mt-5 max-w-3xl text-[clamp(2rem,4.5vw,3.5rem)] leading-[0.98] font-bold tracking-[-0.045em] text-balance">
               Aquaculture knowledge, digital systems and practical care — working together.
             </h2>

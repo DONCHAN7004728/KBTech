@@ -9,7 +9,7 @@ export default function CtaBand() {
       <Marquee
         slow
         separator="✦"
-        items={["Build healthier aquafarms", "Kanan Biotech", "Grow with science"]}
+        items={["Build healthier aquafarms", "KBTech", "Grow with science"]}
         className="text-[clamp(3rem,9vw,8rem)] leading-none font-bold tracking-[-0.05em] text-ink/[0.07]"
       />
       <div className="mx-auto max-w-7xl px-5 py-12 sm:py-16 md:px-8 md:py-24">
@@ -35,7 +35,7 @@ export default function CtaBand() {
                 to="/about"
                 className="inline-flex h-14 items-center justify-center rounded-2xl border border-cream/20 px-5 font-semibold text-cream transition-colors hover:border-cream min-[390px]:px-7"
               >
-                Meet Kanan Biotech
+                Meet KBTech
               </Link>
             </div>
           </div>

@@ -28,12 +28,12 @@ export default function AnswerSection() {
 
           <div className="order-1 min-w-0 lg:order-2 lg:col-span-5 lg:pt-6">
             <Reveal>
-              <p className="font-mono text-xs tracking-[0.2em] text-mint uppercase">Why Kanan Biotech / 03</p>
+              <p className="font-mono text-xs tracking-[0.2em] text-mint uppercase">Why KBTech / 03</p>
               <h2 className="mt-5 text-[clamp(2.25rem,5vw,4rem)] leading-[0.95] font-bold tracking-[-0.045em] text-balance">
                 Better aquaculture starts with <span className="text-mint">better questions.</span>
               </h2>
               <p className="mt-6 max-w-md leading-relaxed text-pretty text-cream/60">
-                Kanan Biotech PVT. LTD. is committed to responsible aquaculture, reliable fish care and accessible innovation for the people who keep aquatic life thriving.
+                KBTech PVT. LTD. is committed to responsible aquaculture, reliable fish care and accessible innovation for the people who keep aquatic life thriving.
               </p>
             </Reveal>
 
@@ -47,7 +47,7 @@ export default function AnswerSection() {
                 className="mt-9 flex items-center gap-2 rounded-2xl border border-cream/15 bg-ink p-2 pl-4 transition-colors focus-within:border-mint"
               >
                 <label htmlFor="try-question" className="sr-only">
-                  Talk to the Kanan Biotech team
+                  Talk to the KBTech team
                 </label>
                 <input
                   id="try-question"

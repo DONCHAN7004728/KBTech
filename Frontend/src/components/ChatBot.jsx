@@ -8,13 +8,13 @@ const GREETING = {
   id: "greeting",
   role: "assistant",
   content:
-    "Hi! I'm the Kanan Biotech assistant. Ask me about our fish, aquafarm and aquascience work, our founder Arindam Mondal, or the people who build and manage this company.",
+    "Hi! I'm the KBTech assistant. Ask me about our fish, aquafarm and aquascience work, our founder Arindam Mondal, or the people who build and manage this company.",
 };
 
 const SUGGESTIONS = [
-  "What does Kanan Biotech do?",
+  "What does KBTech do?",
   "Tell me about your fish and aqua farm work",
-  "Who founded Kanan Biotech?",
+  "Who founded KBTech?",
   "Who manages the website and AI/ML work?", 
 ];
 
@@ -156,7 +156,7 @@ export default function ChatBot() {
             <button type="button" onClick={() => setChatOpen(true)} className="flex gap-3 text-left">
               <LogoMark tone="light" className="size-8 shrink-0" />
               <span>
-                <span className="block text-sm font-semibold">Kanan Biotech</span>
+                <span className="block text-sm font-semibold">KBTech</span>
                 <span className="mt-0.5 block text-sm leading-snug text-ink/60">
                   Have a question about fish farming or our aquaculture solutions?
                 </span>
@@ -167,7 +167,7 @@ export default function ChatBot() {
       )}
 
       <section
-        aria-label="Kanan Biotech assistant"
+        aria-label="KBTech assistant"
         aria-hidden={!chatOpen}
         inert={!chatOpen}
         className={`chat-panel fixed z-[60] flex flex-col overflow-hidden bg-paper text-ink shadow-[0_40px_120px_-30px_rgba(0,0,0,0.6)] transition-all duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] max-sm:inset-0 sm:right-6 sm:bottom-24 sm:h-[min(640px,calc(100dvh-8rem))] sm:w-[min(400px,calc(100vw-3rem))] sm:rounded-[26px] sm:border sm:border-ink/10 md:right-8 md:bottom-28 ${
@@ -182,7 +182,7 @@ export default function ChatBot() {
             <span className="absolute -right-0.5 -bottom-0.5 size-3 rounded-full border-2 border-paper bg-emerald" />
           </div>
           <div className="min-w-0 flex-1">
-            <h2 className="text-[15px] font-semibold tracking-tight">Kanan Biotech assistant</h2>
+            <h2 className="text-[15px] font-semibold tracking-tight">KBTech assistant</h2>
             <p className="text-xs text-ink/50">{busy ? "Thinking…" : "Online · usually replies instantly"}</p>
           </div>
           <button

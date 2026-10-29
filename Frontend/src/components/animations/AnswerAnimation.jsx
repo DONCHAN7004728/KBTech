@@ -191,9 +191,9 @@ const SCENES = [
 export default function AnswerAnimation() {
   return (
     <PipelineFrame
-      title="Kanan Biotech / question → farm guidance"
+      title="KBTech / question → farm guidance"
       stages={STAGES}
-      label="Animated walkthrough: a farm question is understood, fish and water signals are compared, and Kanan Biotech's AI model creates practical guidance."
+      label="Animated walkthrough: a farm question is understood, fish and water signals are compared, and KBTech's AI model creates practical guidance."
     >
       {(stage, t) => {
         const { C, eyebrow, title } = SCENES[stage];
