@@ -143,7 +143,7 @@ export default function ChatBot() {
   return (
     <>
       {teaser && !chatOpen && (
-        <div className="pop-in fixed right-5 bottom-24 z-40 w-[min(80vw,290px)] md:right-8 md:bottom-28">
+        <div className="chat-teaser pop-in fixed right-4 bottom-22 z-40 w-[min(calc(100vw-2rem),290px)] sm:right-5 sm:bottom-24 md:right-8 md:bottom-28">
           <div className="relative rounded-2xl rounded-br-md border border-ink/10 bg-paper p-4 pr-9 text-ink shadow-2xl">
             <button
               type="button"
@@ -170,7 +170,7 @@ export default function ChatBot() {
         aria-label="Kanan Biotech assistant"
         aria-hidden={!chatOpen}
         inert={!chatOpen}
-        className={`fixed z-[60] flex flex-col overflow-hidden bg-paper text-ink shadow-[0_40px_120px_-30px_rgba(0,0,0,0.6)] transition-all duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] max-sm:inset-0 sm:right-6 sm:bottom-24 sm:h-[min(640px,calc(100dvh-8rem))] sm:w-[400px] sm:rounded-[26px] sm:border sm:border-ink/10 md:right-8 md:bottom-28 ${
+        className={`chat-panel fixed z-[60] flex flex-col overflow-hidden bg-paper text-ink shadow-[0_40px_120px_-30px_rgba(0,0,0,0.6)] transition-all duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] max-sm:inset-0 sm:right-6 sm:bottom-24 sm:h-[min(640px,calc(100dvh-8rem))] sm:w-[min(400px,calc(100vw-3rem))] sm:rounded-[26px] sm:border sm:border-ink/10 md:right-8 md:bottom-28 ${
           chatOpen
             ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
             : "pointer-events-none translate-y-6 scale-95 opacity-0"
@@ -303,7 +303,7 @@ export default function ChatBot() {
         onClick={() => setChatOpen(!chatOpen)}
         aria-label={chatOpen ? "Close assistant" : "Open assistant"}
         aria-expanded={chatOpen}
-        className={`fixed right-5 bottom-5 z-[61] grid size-14 place-items-center rounded-full bg-mint text-ink shadow-[0_16px_40px_-10px_rgba(95,242,176,0.7)] transition-all duration-300 hover:scale-105 active:scale-95 md:right-8 md:bottom-8 md:size-16 ${
+        className={`chat-toggle fixed right-4 bottom-4 z-[61] grid size-14 place-items-center rounded-full bg-mint text-ink shadow-[0_16px_40px_-10px_rgba(95,242,176,0.7)] transition-all duration-300 hover:scale-105 active:scale-95 sm:right-5 sm:bottom-5 md:right-8 md:bottom-8 md:size-16 ${
           chatOpen ? "max-sm:hidden" : ""
         }`}
       >

@@ -6,12 +6,12 @@ import CtaBand from "./components/sections/CtaBand.jsx";
 
 export default function App() {
   return (
-    <>
+    <div className="home-page min-w-0 overflow-x-clip">
       <Hero />
       <DocumentSection />
       <AnswerSection />
       <FeatureSlider />
       <CtaBand />
-    </>
+    </div>
   );
 }

@@ -5,15 +5,15 @@ import Marquee from "../Marquee.jsx";
 
 export default function CtaBand() {
   return (
-    <section className="relative overflow-hidden bg-cream pt-24 text-ink md:pt-32">
+    <section className="relative overflow-hidden bg-cream pt-16 text-ink sm:pt-24 md:pt-32">
       <Marquee
         slow
         separator="✦"
         items={["Build healthier aquafarms", "Kanan Biotech", "Grow with science"]}
         className="text-[clamp(3rem,9vw,8rem)] leading-none font-bold tracking-[-0.05em] text-ink/[0.07]"
       />
-      <div className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
-        <Reveal className="relative overflow-hidden rounded-[32px] bg-ink p-8 text-cream md:p-14">
+      <div className="mx-auto max-w-7xl px-5 py-12 sm:py-16 md:px-8 md:py-24">
+        <Reveal className="relative overflow-hidden rounded-[26px] bg-ink p-6 text-cream sm:rounded-[32px] sm:p-8 md:p-14">
           <div className="grid-lines absolute inset-0 opacity-70" aria-hidden="true" />
           <div className="pointer-events-none absolute -top-20 -right-20 size-80 rounded-full bg-mint/25 blur-3xl" aria-hidden="true" />
           <div className="relative flex flex-col justify-between gap-10 md:flex-row md:items-end">
@@ -23,17 +23,17 @@ export default function CtaBand() {
                 Let&apos;s grow a <span className="text-mint">healthier blue future.</span>
               </h2>
             </div>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-col gap-3 min-[390px]:flex-row min-[390px]:flex-wrap">
               <Link
                 to="/contact"
-                className="group inline-flex h-14 items-center gap-3 rounded-2xl bg-mint px-7 font-semibold text-ink transition-colors hover:bg-mint-soft"
+                className="group inline-flex h-14 items-center justify-center gap-3 rounded-2xl bg-mint px-5 font-semibold text-ink transition-colors hover:bg-mint-soft min-[390px]:px-7"
               >
                 Contact our team
                 <ArrowUpRight className="size-5 transition-transform group-hover:rotate-45" aria-hidden="true" />
               </Link>
               <Link
                 to="/about"
-                className="inline-flex h-14 items-center rounded-2xl border border-cream/20 px-7 font-semibold text-cream transition-colors hover:border-cream"
+                className="inline-flex h-14 items-center justify-center rounded-2xl border border-cream/20 px-5 font-semibold text-cream transition-colors hover:border-cream min-[390px]:px-7"
               >
                 Meet Kanan Biotech
               </Link>

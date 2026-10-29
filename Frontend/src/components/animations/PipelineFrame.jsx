@@ -72,7 +72,7 @@ export default function PipelineFrame({ title, stages, theme = "dark", label, ch
     <figure
       ref={ref}
       aria-label={label}
-      className={`relative overflow-hidden rounded-[22px] border shadow-[0_40px_120px_-40px_rgba(0,0,0,0.55)] backdrop-blur ${c.shell}`}
+      className={`relative w-full min-w-0 overflow-hidden rounded-[22px] border shadow-[0_40px_120px_-40px_rgba(0,0,0,0.55)] backdrop-blur ${c.shell}`}
     >
       <div className={`flex items-center gap-3 border-b px-4 py-3 ${c.bar}`}>
         <span className="flex gap-1.5" aria-hidden="true">
@@ -86,7 +86,7 @@ export default function PipelineFrame({ title, stages, theme = "dark", label, ch
         </span>
       </div>
 
-      <div className="relative h-[360px] sm:h-[400px] md:h-[440px]" aria-live="polite">
+      <div className="relative h-[300px] min-[390px]:h-[340px] sm:h-[400px] md:h-[440px]" aria-live="polite">
         <span className="sr-only">
           Step {stage + 1}: {stages[stage].label}
         </span>
@@ -111,7 +111,7 @@ export default function PipelineFrame({ title, stages, theme = "dark", label, ch
           >
             <RotateCcw className="size-3.5" />
           </button>
-          <div className="no-scrollbar flex flex-1 gap-1 overflow-x-auto">
+          <div className="no-scrollbar flex min-w-0 flex-1 gap-1 overflow-x-auto">
             {stages.map((s, i) => (
               <button
                 key={s.label}

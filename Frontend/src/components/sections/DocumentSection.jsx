@@ -9,10 +9,10 @@ const STEPS = [
 
 export default function DocumentSection() {
   return (
-    <section id="how-it-works" className="relative bg-cream py-24 text-ink md:py-32">
+    <section id="how-it-works" className="relative bg-cream py-16 text-ink sm:py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <div className="grid gap-14 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-5">
+        <div className="grid grid-cols-1 gap-10 sm:gap-14 lg:grid-cols-12 lg:gap-12">
+          <div className="min-w-0 lg:col-span-5">
             <Reveal>
               <p className="font-mono text-xs tracking-[0.2em] text-emerald uppercase">What we do / 02</p>
               <h2 className="mt-5 text-[clamp(2.25rem,5vw,4rem)] leading-[0.95] font-bold tracking-[-0.045em] text-balance">
@@ -23,7 +23,7 @@ export default function DocumentSection() {
               </p>
             </Reveal>
 
-            <ol className="mt-12 space-y-0 border-t border-ink/10">
+            <ol className="mt-9 space-y-0 border-t border-ink/10 sm:mt-12">
               {STEPS.map((s, i) => (
                 <Reveal as="li" key={s.n} delay={i * 100} className="group grid grid-cols-[3rem_1fr] gap-4 border-b border-ink/10 py-6">
                   <span className="font-mono text-sm text-ink/35 transition-colors group-hover:text-emerald">{s.n}</span>
@@ -36,7 +36,7 @@ export default function DocumentSection() {
             </ol>
           </div>
 
-          <Reveal className="lg:col-span-7 lg:pt-6" delay={150}>
+          <Reveal className="min-w-0 lg:col-span-7 lg:pt-6" delay={150}>
             <DocumentAnimation />
           </Reveal>
         </div>
