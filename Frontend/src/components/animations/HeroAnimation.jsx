@@ -148,7 +148,8 @@ const SCENES = [
 
 export default function HeroAnimation() {
   return (
-    <PipelineFrame
+    <div className="hero-animation mx-auto w-full min-w-0 max-w-2xl xl:ml-auto xl:max-w-none">
+      <PipelineFrame
       title="Kanan Biotech / aquafarm signals"
       stages={STAGES}
       label="Animated walkthrough: farm observations are gathered, fish and water signals are analysed, and Kanan Biotech's AI model provides practical guidance."
@@ -162,6 +163,7 @@ export default function HeroAnimation() {
           </div>
         );
       }}
-    </PipelineFrame>
+      </PipelineFrame>
+    </div>
   );
 }

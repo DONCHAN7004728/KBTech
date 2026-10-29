@@ -62,13 +62,13 @@ export default function Navbar() {
   const aboutActive = pathname === "/about" || pathname === "/contact";
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-5 md:pt-4">
+    <header className="app-header fixed inset-x-0 top-0 z-50 px-3 pt-2 sm:pt-3 md:px-5 md:pt-4">
       <nav
         aria-label="Primary"
-        className={`mx-auto flex max-w-7xl items-center justify-between rounded-2xl px-3 py-2 transition-all duration-500 md:px-4 ${
+        className={`app-nav mx-auto flex max-w-7xl items-center justify-between rounded-2xl px-3 py-2 transition-all duration-500 md:px-4 ${
           scrolled || mobileOpen
             ? "border border-cream/10 bg-ink/75 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.8)] backdrop-blur-xl"
-            : "border border-transparent"
+            : "border border-cream/10 bg-ink/80 shadow-[0_16px_40px_-28px_rgba(0,0,0,0.8)] backdrop-blur-xl lg:border-transparent lg:bg-transparent lg:shadow-none lg:backdrop-blur-none"
         }`}
       >
         <Logo />
@@ -141,7 +141,7 @@ export default function Navbar() {
           </li>
         </ul>
 
-        <div className="flex items-center gap-2">
+        <div className="ml-2 flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={() => openChat()}
@@ -173,7 +173,7 @@ export default function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="grid size-10 place-items-center rounded-full border border-cream/15 text-cream lg:hidden"
+            className="grid size-10 place-items-center rounded-xl border border-cream/15 bg-cream/5 text-cream transition-colors hover:bg-cream/10 lg:hidden"
           >
             {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>

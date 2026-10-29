@@ -14,7 +14,7 @@ const FEATURES = [
 
 export default function FeatureSlider() {
   return (
-    <section className="overflow-hidden bg-sage py-24 text-ink md:py-32">
+    <section className="overflow-hidden bg-sage py-16 text-ink sm:py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <Reveal>
@@ -30,7 +30,7 @@ export default function FeatureSlider() {
           </Reveal>
         </div>
 
-        <Reveal className="mt-14" delay={150}>
+        <Reveal className="mt-10 sm:mt-14" delay={150}>
           <CardSlider
             label="Kanan Biotech focus areas"
             items={FEATURES}
@@ -38,7 +38,7 @@ export default function FeatureSlider() {
               const Icon = f.icon;
               return (
                 <article
-                  className={`group flex h-[380px] flex-col justify-between rounded-[26px] p-7 transition-transform duration-500 hover:-translate-y-2 ${f.tone} ${
+                  className={`feature-card group flex h-[340px] flex-col justify-between rounded-[26px] p-6 transition-transform duration-500 hover:-translate-y-2 sm:h-[380px] sm:p-7 ${f.tone} ${
                     f.tone.includes("paper") ? "border border-ink/10" : ""
                   }`}
                 >

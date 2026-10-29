@@ -31,7 +31,7 @@ export default function Layout() {
         </a>
       )}
       {!isDashboardRoute && <Navbar />}
-      <main id="main">
+      <main id="main" className="min-w-0 overflow-x-clip">
         <Outlet />
       </main>
       {!isAuthRoute && !isDashboardRoute && <Footer />}
