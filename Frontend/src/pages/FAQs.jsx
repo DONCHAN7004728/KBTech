@@ -6,23 +6,23 @@ import { useUI } from "../context/UIContext.jsx";
 const FAQS = [
   {
     cat: "Basics",
-    q: "What is Kanan Biotech?",
-    a: "Kanan Biotech PVT. LTD. is an aquascience company focused on fish, aquafarms, aquatic ecosystems and technology-led solutions for sustainable growth.",
+    q: "What is KBTech?",
+    a: "KBTech PVT. LTD. is an aquascience company focused on fish, aquafarms, aquatic ecosystems and technology-led solutions for sustainable growth.",
   },
   {
     cat: "Basics",
-    q: "What makes Kanan Biotech different?",
+    q: "What makes KBTech different?",
     a: "We bring aquascience, fish and aquafarm understanding together with dependable digital systems and practical support for aquatic communities.",
   },
   {
     cat: "Aquaculture",
-    q: "What does Kanan Biotech work on?",
+    q: "What does KBTech work on?",
     a: "Our work focuses on fish, aquafarms, aquatic ecosystems, aquascience and technology-led solutions for sustainable growth.",
   },
   {
     cat: "Aquaculture",
-    q: "Who founded Kanan Biotech?",
-    a: "Kanan Biotech PVT. LTD. was founded by Arindam Mondal.",
+    q: "Who founded KBTech?",
+    a: "KBTech PVT. LTD. was founded by Arindam Mondal.",
   },
   {
     cat: "Team",
@@ -31,13 +31,13 @@ const FAQS = [
   },
   {
     cat: "Company",
-    q: "What is Kanan Biotech's mission?",
+    q: "What is KBTech's mission?",
     a: "We aim to support healthier aquatic life through informed fish care, responsible aquafarm growth, cleaner water and dependable technology.",
   },
   {
     cat: "Company",
     q: "How can I contact the team?",
-    a: "Use the Contact us page to share your question, partnership idea or aquaculture requirement with Kanan Biotech.",
+    a: "Use the Contact us page to share your question, partnership idea or aquaculture requirement with KBTech.",
   },
   {
     cat: "Account",
@@ -64,7 +64,7 @@ export default function FAQs() {
   return (
     <>
       <PageHeader eyebrow="FAQs" title="Questions," accent="answered.">
-        Learn more about Kanan Biotech PVT. LTD., our aquascience work, our team and our vision for aquatic life.
+        Learn more about KBTech PVT. LTD., our aquascience work, our team and our vision for aquatic life.
       </PageHeader>
 
       <section className="bg-cream py-20 text-ink md:py-28">
@@ -157,7 +157,7 @@ export default function FAQs() {
           <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-[26px] bg-ink p-8 text-cream md:flex-row md:items-center">
             <div>
               <h2 className="text-2xl font-bold tracking-tight">Still curious?</h2>
-              <p className="mt-1 text-cream/60">The Kanan Biotech assistant can help with company and aquaculture questions.</p>
+              <p className="mt-1 text-cream/60">The KBTech assistant can help with company and aquaculture questions.</p>
             </div>
             <button
               type="button"

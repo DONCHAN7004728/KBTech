@@ -14,7 +14,7 @@ const STAGES = [
 const { centers, points } = makeClusters(11);
 
 const RIBBON =
-  "Healthy fish depend on balanced water quality, careful feeding and regular observation. Kanan Biotech combines aquascience knowledge with AI-assisted guidance for better aquafarm decisions.";
+  "Healthy fish depend on balanced water quality, careful feeding and regular observation. KBTech combines aquascience knowledge with AI-assisted guidance for better aquafarm decisions.";
 
 function DocumentScene({ t }) {
   const p = ease(seg(t, 0, 0.5));
@@ -204,9 +204,9 @@ export default function DocumentAnimation() {
   return (
     <PipelineFrame
       theme="light"
-      title="Kanan Biotech / aquascience → AI insight"
+      title="KBTech / aquascience → AI insight"
       stages={STAGES}
-      label="Animated walkthrough: Kanan Biotech observes water and fish conditions, analyses aquaculture signals and turns them into practical AI-assisted farm guidance."
+      label="Animated walkthrough: KBTech observes water and fish conditions, analyses aquaculture signals and turns them into practical AI-assisted farm guidance."
     >
       {(stage, t) => {
         const { C, eyebrow, title } = SCENES[stage];

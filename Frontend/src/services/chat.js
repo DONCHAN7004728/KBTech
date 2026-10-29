@@ -1,4 +1,4 @@
-// Streams a reply from the Kanan Biotech PVT. LTD. assistant (api/chat.js).
+// Streams a reply from the KBTech PVT. LTD. assistant (api/chat.js).
 export async function streamChat(messages, { onToken, signal }) {
   const response = await fetch("/api/chat", {
     method: "POST",

@@ -6,10 +6,10 @@ const FEATURES = [
   { icon: Fish, tag: "Aquaculture", title: "Healthier fish", body: "Practical ideas for fish care, stock health and confident day-to-day farm decisions.", tone: "bg-ink text-cream" },
   { icon: Droplets, tag: "Water", title: "Cleaner water", body: "Build better awareness around water quality and the aquatic environments fish depend on.", tone: "bg-paper text-ink" },
   { icon: Sprout, tag: "Growth", title: "Sustainable aquafarms", body: "Support responsible growth with aquascience-led thinking and long-term care.", tone: "bg-mint text-ink" },
-  { icon: Server, tag: "Technology", title: "Reliable digital systems", body: "Server management keeps Kanan Biotech's digital services dependable and connected.", tone: "bg-paper text-ink" },
+  { icon: Server, tag: "Technology", title: "Reliable digital systems", body: "Server management keeps KBTech's digital services dependable and connected.", tone: "bg-paper text-ink" },
   { icon: HeartHandshake, tag: "Community", title: "People-first support", body: "We connect farmers, partners and the wider aquaculture community through clear communication.", tone: "bg-ink text-cream" },
   { icon: Globe2, tag: "Aquascience", title: "Built for aquatic life", body: "A focused company home for fish, aquafarm and aquatic ecosystem knowledge.", tone: "bg-amber text-ink" },
-  { icon: Users, tag: "Team", title: "Many skills, one mission", body: "Arindam Mondal and the Kanan Biotech team bring science, web and AI/ML together.", tone: "bg-paper text-ink" },
+  { icon: Users, tag: "Team", title: "Many skills, one mission", body: "Arindam Mondal and the KBTech team bring science, web and AI/ML together.", tone: "bg-paper text-ink" },
 ];
 
 export default function FeatureSlider() {
@@ -32,7 +32,7 @@ export default function FeatureSlider() {
 
         <Reveal className="mt-10 sm:mt-14" delay={150}>
           <CardSlider
-            label="Kanan Biotech focus areas"
+            label="KBTech focus areas"
             items={FEATURES}
             renderCard={(f, i) => {
               const Icon = f.icon;

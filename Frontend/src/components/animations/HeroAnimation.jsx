@@ -150,9 +150,9 @@ export default function HeroAnimation() {
   return (
     <div className="hero-animation mx-auto w-full min-w-0 max-w-2xl xl:ml-auto xl:max-w-none">
       <PipelineFrame
-      title="Kanan Biotech / aquafarm signals"
+      title="KBTech / aquafarm signals"
       stages={STAGES}
-      label="Animated walkthrough: farm observations are gathered, fish and water signals are analysed, and Kanan Biotech's AI model provides practical guidance."
+      label="Animated walkthrough: farm observations are gathered, fish and water signals are analysed, and KBTech's AI model provides practical guidance."
     >
       {(stage, t) => {
         const { C, eyebrow, title } = SCENES[stage];
