@@ -8,8 +8,15 @@ For the existing Render service, set these values in **Settings** and redeploy:
 
 - Root Directory: `RagBackendAI`
 - Build Command: `pip install -r requirements.txt && python manage.py collectstatic --noinput && python build_rag_index.py`
-- Start Command: `gunicorn RagBackend.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --threads 2 --timeout 120`
+- Start Command: `uvicorn RagBackend.asgi:application --host 0.0.0.0 --port $PORT --workers 1`
 - Health Check Path: `/`
+
+The `$PORT` variable is provided by Render's Linux environment. To run locally
+from Windows CMD, use a numeric port instead:
+
+```bat
+uvicorn RagBackend.asgi:application --host 0.0.0.0 --port 8000 --workers 1
+```
 
 Set `GROQ_API_KEY` (or `GROQ_API_KEY_1`) and, if request logging is needed,
 `MONGODB_URI` in Render's environment settings. Never add these values to the
