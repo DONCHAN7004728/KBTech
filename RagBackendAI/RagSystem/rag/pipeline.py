@@ -8,6 +8,7 @@ from .loader    import load_dataset
 from .chunker   import chunk_pages
 from .embedder  import embed_chunks, embed_query
 from .retriever import build_index, load_index, index_exists, search
+from .drive_store import download_drive_vector_store
 
 
 class RAGPipeline:
@@ -29,18 +30,35 @@ class RAGPipeline:
         - If vector store exists on disk and not forcing rebuild → load it
         - Otherwise → build from dataset
         """
-        if not force_rebuild and index_exists():
-            self.index, self.chunks = load_index()
-            if self.index is not None:
-                self.ready       = True
-                self.total_chunks = len(self.chunks)
-                self.status_msg  = f"✅ Dataset loaded — {self.total_chunks} knowledge chunks ready"
+        downloaded_from_drive = False
+        if not force_rebuild:
+            try:
+                downloaded_from_drive = download_drive_vector_store()
+            except Exception as e:
+                self.status_msg = f"❌ Google Drive vector store download failed: {e}"
                 return {
-                    "success": True,
+                    "success": False,
                     "message": self.status_msg,
-                    "chunks" : self.total_chunks,
-                    "source" : "cache",
+                    "chunks": 0,
+                    "source": "error",
                 }
+
+            if index_exists():
+                self.index, self.chunks = load_index()
+                if self.index is not None:
+                    self.ready = True
+                    self.total_chunks = len(self.chunks)
+                    source_label = "Google Drive" if downloaded_from_drive else "local cache"
+                    self.status_msg = (
+                        f"✅ Dataset loaded from {source_label} — "
+                        f"{self.total_chunks} knowledge chunks ready"
+                    )
+                    return {
+                        "success": True,
+                        "message": self.status_msg,
+                        "chunks": self.total_chunks,
+                        "source": "drive" if downloaded_from_drive else "cache",
+                    }
 
         # Build pipeline: PDF/Web -> pages-> chunks-> embeddings-> index
         try:
