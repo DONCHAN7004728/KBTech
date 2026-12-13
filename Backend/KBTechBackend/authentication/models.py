@@ -20,7 +20,7 @@ class Users(models.Model):
 class Sessions(models.Model):
     id = models.UUIDField(primary_key=True, editable=False, default=uuid.uuid4)
     created_at = models.DateTimeField(auto_now_add=True)
-    session = models.CharField(default="")
+    session = models.CharField(max_length=512, default="")
     user_id = models.UUIDField()
     expires_at = models.DateTimeField()
     role = models.CharField(max_length=10, default='user')

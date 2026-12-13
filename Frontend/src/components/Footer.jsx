@@ -17,7 +17,7 @@ export default function Footer() {
           <div className="md:col-span-5">
             <Logo />
             <p className="mt-6 max-w-sm text-pretty leading-relaxed text-cream/60">
-              KBTech PVT. LTD. is an aquascience company helping fish farmers and aquatic ecosystems thrive through knowledge, care and innovation.
+              Established in 2021, KBTech PVT. LTD. supports fish farmers and aquatic ecosystems through aquafarming research, fish-health guidance, digital services and responsible innovation.
             </p>
             <a
               href={`mailto:${EMAIL}`}

@@ -13,6 +13,6 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='sessions',
             name='session',
-            field=models.CharField(default=''),
+            field=models.CharField(default='', max_length=512),
         ),
     ]

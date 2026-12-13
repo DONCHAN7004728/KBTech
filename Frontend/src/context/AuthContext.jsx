@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 import { getCurrentUser, isAuthenticated, login, logout } from "../Actions/LoginAction.js";
-import { register, resendVerificationOtp, verifyEmail } from "../Actions/SignUpAction.js";
+import { register } from "../Actions/SignUpAction.js";
+import { saveTokens } from "../Actions/api.js";
 
 const AuthContext = createContext(null);
 
@@ -33,12 +34,17 @@ export function AuthProvider({ children }) {
     return currentUser;
   }, []);
 
-  const signUp = useCallback(
-    ({ name, email, password }) => register(name, email, password),
-    [],
-  );
-  const confirmSignUp = useCallback((email, otp) => verifyEmail(email, otp), []);
-  const resendSignUpCode = useCallback((email) => resendVerificationOtp(email), []);
+  const signUp = useCallback(async ({ name, email, password, remember = true }) => {
+    const response = await register(name, email, password);
+    saveTokens(response, remember);
+    const currentUser = response.user || (await getCurrentUser());
+    const storage = remember ? localStorage : sessionStorage;
+    const otherStorage = remember ? sessionStorage : localStorage;
+    storage.setItem("upolobdhi-user", JSON.stringify(currentUser));
+    otherStorage.removeItem("upolobdhi-user");
+    setUser(currentUser);
+    return currentUser;
+  }, []);
 
   const signOut = useCallback(() => {
     logout();
@@ -46,8 +52,8 @@ export function AuthProvider({ children }) {
   }, []);
 
   const value = useMemo(
-    () => ({ user, signIn, signUp, confirmSignUp, resendSignUpCode, signOut }),
-    [user, signIn, signUp, confirmSignUp, resendSignUpCode, signOut],
+    () => ({ user, signIn, signUp, signOut }),
+    [user, signIn, signUp, signOut],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

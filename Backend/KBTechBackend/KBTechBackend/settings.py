@@ -91,9 +91,9 @@ SESSION_COOKIE_SECURE = False
 ROOT_URLCONF = 'KBTechBackend.urls'
 
 REST_FRAMEWORK = {
-    'DEFAULT_AUTHENTICATION_CLASSES': (
-        'rest_framework_simplejwt.authentication.JWTAuthentication',
-    ),
+    # Session tokens are opaque MongoDB values and are validated by the
+    # endpoint code. JWTAuthentication would reject them before that happens.
+    'DEFAULT_AUTHENTICATION_CLASSES': (),
     'DEFAULT_PERMISSION_CLASSES': (
         'rest_framework.permissions.DjangoModelPermissionsOrAnonReadOnly',
     )

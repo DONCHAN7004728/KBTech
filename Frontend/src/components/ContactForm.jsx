@@ -5,7 +5,7 @@ import { useUI } from "../context/UIContext.jsx";
 
 export const CONTACT_EMAIL = "info@kananbiotech.com";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const TOPICS = ["General question", "Feedback", "Bug report", "Partnership", "Account help"];
+const TOPICS = ["General question", "Aquafarming partnership", "Research collaboration", "Product or medicine enquiry", "Account help"];
 
 export default function ContactForm() {
   const { openChat } = useUI();
@@ -49,8 +49,8 @@ export default function ContactForm() {
           Questions, ideas or <span className="text-emerald">feedback?</span>
         </h2>
         <p className="mt-6 max-w-md leading-relaxed text-pretty text-ink/60">
-          We read every message. Write to us directly, or send the form and it&apos;ll open in your email app ready to
-          go.
+          We welcome questions from fish farmers, aquaculture partners, researchers and organisations. Write to us
+          directly, or send the form and it&apos;ll open in your email app ready to go.
         </p>
 
         <div className="mt-10 space-y-3">

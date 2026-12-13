@@ -11,13 +11,13 @@ const STAGES = [
 ];
 
 const EXTRACTED =
-  "The second law of thermodynamics states that the total entropy of an isolated system can never decrease over time. Heat flows spontaneously from hotter to colder bodies, which is why no engine can convert heat entirely into work.";
+  "Healthy fish depend on stable water quality, appropriate feeding and regular observation. Track water conditions, monitor feeding response and watch for changes in fish behaviour to support timely farm decisions.";
 
 const CHUNKS = [
-  { text: "The second law of thermodynamics states that the total entropy…", color: "#5ff2b0" },
-  { text: "…entropy of an isolated system can never decrease over time.", color: "#f2b54a" },
-  { text: "Heat flows spontaneously from hotter to colder bodies…", color: "#8fb8ff" },
-  { text: "…which is why no engine can convert heat entirely into work.", color: "#f59ec0" },
+  { text: "Healthy fish depend on stable water quality and regular observation.", color: "#5ff2b0" },
+  { text: "Track water conditions and monitor fish behaviour for early changes.", color: "#f2b54a" },
+  { text: "Check feeding response and note changes in appetite or movement.", color: "#8fb8ff" },
+  { text: "Use field records to guide careful, gradual farm decisions.", color: "#f59ec0" },
 ];
 
 function Upload({ t }) {

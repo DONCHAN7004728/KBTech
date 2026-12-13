@@ -2,9 +2,9 @@ import Reveal from "../Reveal.jsx";
 import DocumentAnimation from "../animations/DocumentAnimation.jsx";
 
 const STEPS = [
-  { n: "01", title: "Observe", body: "We study water, stock and farm conditions to understand what your aquatic system needs." },
-  { n: "02", title: "Advise", body: "Our team turns aquaculture knowledge into practical guidance for healthier fish and better yields." },
-  { n: "03", title: "Improve", body: "With responsible methods and smart technology, we help aquafarms grow sustainably over time." },
+  { n: "01", title: "Research", body: "We connect aquaculture knowledge, water, stock and farm conditions to understand the needs of an aquatic system." },
+  { n: "02", title: "Support", body: "Our digital services turn aquaculture knowledge into practical guidance for healthier fish and better farm decisions." },
+  { n: "03", title: "Improve", body: "With responsible methods, fish-health initiatives and smart technology, we help aquafarms grow sustainably over time." },
 ];
 
 export default function DocumentSection() {

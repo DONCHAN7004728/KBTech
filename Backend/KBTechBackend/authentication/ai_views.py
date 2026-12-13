@@ -12,6 +12,70 @@ from .mongo import get_database, mongo_error_message
 # Get RAG Backend URL from environment, default to localhost for dev
 RAG_BACKEND_URL = os.getenv('RAG_BACKEND_URL', 'http://localhost:8001')
 
+# Guests can use the assistant to navigate and learn about KBTech. Practical
+# aquaculture advice is deliberately restricted to signed-in accounts.
+FISH_TOPIC_WORDS = {
+    'fish', 'fishing', 'aquaculture', 'aqua farm', 'aquafarm', 'pond',
+    'disease', 'diseases', 'treatment', 'symptom', 'symptoms', 'feed',
+    'feeding', 'water quality', 'ph', 'ammonia', 'biofloc', 'fingerling',
+    'hatchery', 'tilapia', 'carp', 'catfish', 'shrimp', 'mortality',
+}
+
+COMPANY_TOPIC_WORDS = {
+    'kbtech', 'company', 'about', 'director', 'directors', 'founder', 'founded',
+    'team', 'website', 'page', 'pages', 'contact', 'workspace', 'account',
+    'sign in', 'sign up', 'login', 'register', 'medicine manufacturing', 'research',
+    'service', 'services', 'who are you', 'who is',
+}
+
+WEBSITE_OVERVIEW = (
+    "KBTech PVT. LTD. is an aquafarming and aquascience company established in 2021. "
+    "The company supports fish farmers with research, practical aquaculture knowledge, digital tools and fish-health guidance. "
+    "Its work includes aquafarming support, fish-disease research and guidance, and medicine-manufacturing initiatives for the sector.\n\n"
+    "Website guide:\n"
+    "• Home: an introduction to KBTech and its aquaculture mission.\n"
+    "• Workspace: the signed-in area for personalised fish-farming and disease guidance.\n"
+    "• About: company mission, directors and the technology team.\n"
+    "• FAQs: common questions about KBTech, the team and account access.\n"
+    "• Contact: send a question, partnership idea or aquaculture requirement to the team."
+)
+
+
+def public_company_reply(message):
+    """Answer public website questions without invoking the private RAG system."""
+    text = message.lower()
+    is_company_question = any(word in text for word in COMPANY_TOPIC_WORDS)
+    if any(word in text for word in FISH_TOPIC_WORDS) and not is_company_question:
+        return (
+            "Fish-farming and aquaculture guidance is available in the KBTech workspace. "
+            "Please sign in or create an account, then I can help with your question."
+        )
+    if any(word in text for word in ('founder', 'founded', 'arindam', 'director', 'suchandra')):
+        return (
+            'KBTech PVT. LTD. was established in 2021 by Arindam Mondal. '
+            'The company directors are Arindam Mondal and Suchandra Mondal. '
+            'Their vision is to support fish farmers through research, practical fish-health guidance, aquafarming support and responsible growth.'
+        )
+    if any(word in text for word in ('team', 'website', 'ai/ml', 'ai ', 'server', 'developer', 'developers')):
+        return (
+            'KBTech’s AI/ML and web-development team includes Arpan Patra, Kaushik Das, Lokenath Banarjee and Sayan. '
+            'The team builds and maintains the website, workspace, digital services and AI-supported aquaculture tools.'
+        )
+    if any(word in text for word in ('contact', 'email', 'partner', 'partnership')):
+        return 'You can use the Contact us page to send KBTech a question, partnership idea or aquaculture requirement.'
+    if any(word in text for word in ('workspace', 'account', 'sign in', 'sign up', 'login', 'register')):
+        return 'Open Workspace or select Sign in in the navigation. Choose Create account to get access to the KBTech workspace.'
+    return WEBSITE_OVERVIEW + '\n\nFor personal fish-farming, disease or treatment guidance, please sign in or create an account.'
+
+
+def authenticated_user_id(request):
+    """Use the session identity, never a browser-supplied user_id, for storage."""
+    token = request.headers.get('Authorization', '').removeprefix('Bearer ')
+    if not token:
+        return None
+    session = get_database().sessions.find_one({'token': token, 'expires_at': {'$gt': datetime.utcnow()}})
+    return str(session['user_id']) if session else None
+
 def get_current_season():
     month = datetime.now().month
     if 3 <= month <= 6:
@@ -31,10 +95,20 @@ def ai_chat_proxy(request):
     try:
         user_message = request.data.get('message')
         history = request.data.get('history', [])
-        user_id = request.data.get('user_id')
+        user_id = authenticated_user_id(request)
 
-        if not user_message:
+        if not isinstance(user_message, str) or not user_message.strip():
             return JsonResponse({'error': 'Message is required'}, status=400)
+        if len(user_message) > 2000:
+            return JsonResponse({'error': 'Message must not exceed 2000 characters.'}, status=400)
+        if not isinstance(history, list):
+            return JsonResponse({'error': 'History must be a list.'}, status=400)
+        history = history[-20:]
+
+        # Do not send guest questions to RAG. This avoids exposing farm advice
+        # without an account and keeps public replies grounded in website data.
+        if not user_id:
+            return JsonResponse({'reply': public_company_reply(user_message), 'access': 'public'})
 
         response = requests.post(
             f"{RAG_BACKEND_URL}/api/chat/",

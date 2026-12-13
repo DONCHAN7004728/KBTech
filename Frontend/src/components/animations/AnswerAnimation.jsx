@@ -23,9 +23,9 @@ const nearest = [...points]
   .slice(0, 3);
 
 const RETRIEVED = [
-  { score: 0.92, page: "p. 7", text: "No cyclic engine can convert heat entirely into work; some must be rejected…" },
-  { score: 0.88, page: "p. 4", text: "The total entropy of an isolated system can never decrease over time…" },
-  { score: 0.81, page: "p. 9", text: "Carnot efficiency η = 1 − Tc/Th sets the theoretical upper bound…" },
+  { score: 0.92, page: "p. 7", text: "Check dissolved oxygen, water temperature and clarity when fish behaviour changes…" },
+  { score: 0.88, page: "p. 4", text: "Observe feeding response and swimming patterns as part of routine stock checks…" },
+  { score: 0.81, page: "p. 9", text: "Make gradual water-quality changes and record the results for follow-up…" },
 ];
 
 function AskScene({ t }) {

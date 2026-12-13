@@ -2,20 +2,28 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { ArrowUp, ChevronDown, RotateCcw, Sparkles, X } from "lucide-react";
 import { LogoMark } from "./Logo.jsx";
 import { useUI } from "../context/UIContext.jsx";
+import { useAuth } from "../context/AuthContext.jsx";
 import { streamChat } from "../services/chat.js";
 
 const GREETING = {
   id: "greeting",
   role: "assistant",
   content:
-    "Hi! I'm the KBTech assistant. Ask me about our fish, aquafarm and aquascience work, our founder Arindam Mondal, or the people who build and manage this company.",
+    "Hi! I'm the KBTech assistant. I can help with KBTech, our website, team and company information. Sign in for fish-farming and aquaculture guidance.",
 };
 
-const SUGGESTIONS = [
+const GUEST_SUGGESTIONS = [
   "What does KBTech do?",
-  "Tell me about your fish and aqua farm work",
   "Who founded KBTech?",
-  "Who manages the website and AI/ML work?", 
+  "Who manages the website and AI/ML work?",
+  "How do I create an account?",
+];
+
+const MEMBER_SUGGESTIONS = [
+  "What does KBTech do?",
+  "Tell me about fish and aqua farm work",
+  "How can I improve water quality?",
+  "What are common fish disease symptoms?",
 ];
 
 function renderInline(text) {
@@ -53,6 +61,7 @@ function MessageText({ text }) {
 
 export default function ChatBot() {
   const { chatOpen, setChatOpen, chatDraft, setChatDraft } = useUI();
+  const { user } = useAuth();
   const [messages, setMessages] = useState([GREETING]);
   const [input, setInput] = useState("");
   const [status, setStatus] = useState("idle");
@@ -139,6 +148,7 @@ export default function ChatBot() {
   };
 
   const busy = status !== "idle";
+  const suggestions = user ? MEMBER_SUGGESTIONS : GUEST_SUGGESTIONS;
 
   return (
     <>
@@ -248,7 +258,7 @@ export default function ChatBot() {
                 <Sparkles className="size-3" aria-hidden="true" /> Try asking
               </p>
               <div className="flex flex-wrap gap-2">
-                {SUGGESTIONS.map((s) => (
+                {suggestions.map((s) => (
                   <button
                     key={s}
                     type="button"

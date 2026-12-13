@@ -4,9 +4,9 @@ import Reveal from "../components/Reveal.jsx";
 import ContactForm from "../components/ContactForm.jsx";
 
 const TEAM = [
-  { icon: Users, title: "Founded by Arindam Mondal", body: "KBTech PVT. LTD. was created to support healthier fish, stronger aquafarms and responsible aquatic growth." },
+  { icon: Users, title: "Directors: Arindam & Suchandra Mondal", body: "Established in 2021 by Arindam Mondal, KBTech PVT. LTD. is guided by Arindam Mondal and Suchandra Mondal to support healthier fish, stronger aquafarms and responsible aquatic growth." },
   { icon: Server, title: "Server management", body: "Arpan Patra helps keep the company website and digital services reliable, available and ready to serve the aquaculture community." },
-  { icon: Globe2, title: "Web and AI/ML development", body: "Arpan Patra, Kaushik Das, Lokenath Banarhee and Sayan Das contribute to the web development and AI/ML work behind KBTech." },
+  { icon: Globe2, title: "Web and AI/ML development", body: "Arpan Patra, Kaushik Das, Lokenath Banarjee and Sayan contribute to the web development and AI/ML work behind KBTech." },
 ];
 
 export default function About() {
@@ -28,12 +28,12 @@ export default function About() {
             </Reveal>
             <Reveal delay={100} className="space-y-5 text-lg leading-relaxed text-ink/65 lg:col-span-6 lg:col-start-7">
               <p>
-                Arindam Mondal founded KBTech PVT. LTD. with a simple belief: aquaculture can be more informed,
-                more responsible and more rewarding for everyone involved.
+                Arindam Mondal established KBTech PVT. LTD. in 2021 with a simple belief: aquaculture can be more informed,
+                more responsible and more rewarding for everyone involved. Today, the company is guided by directors Arindam Mondal and Suchandra Mondal.
               </p>
               <p>
-                Our work brings together fish and aquafarm knowledge, server management, web development and AI/ML
-                to create practical solutions for healthier stock, cleaner water and sustainable growth.
+                Our work brings together fish and aquafarm research, fish-health guidance, medicine-manufacturing initiatives,
+                server management, web development and AI/ML to create practical solutions for healthier stock, cleaner water and sustainable growth.
               </p>
             </Reveal>
           </div>

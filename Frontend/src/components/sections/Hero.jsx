@@ -3,7 +3,7 @@ import Marquee from "../Marquee.jsx";
 import HeroAnimation from "../animations/HeroAnimation.jsx";
 import { useUI } from "../../context/UIContext.jsx";
 
-const TICKER = ["Fish health", "Aquafarm", "Water quality", "Research", "Sustainability", "Innovation", "Aquascience"];
+const TICKER = ["Since 2021", "Fish health", "Aquafarm", "Research", "Medicine initiatives", "AI/ML", "Aquascience"];
 
 export default function Hero() {
   const { openWorkspace, openChat } = useUI();
@@ -21,8 +21,8 @@ export default function Hero() {
         className="relative border-y border-cream/10 py-3 font-mono text-[11px] tracking-[0.3em] text-cream/45 uppercase"
       />
 
-      <div className="relative mx-auto grid grid-cols-1 max-w-7xl gap-10 px-5 pt-12 sm:gap-14 sm:pt-14 md:px-8 md:pt-20 xl:grid-cols-12 xl:items-center xl:gap-10">
-        <div className="min-w-0 xl:col-span-5">
+      <div className="relative mx-auto grid grid-cols-1 max-w-7xl gap-10 px-5 pt-12 sm:gap-14 sm:pt-14 md:px-8 md:pt-20 lg:grid-cols-12 lg:items-center lg:gap-8 xl:gap-10">
+        <div className="min-w-0 lg:col-span-5">
           <p className="pop-in flex items-center gap-2.5 font-mono text-xs tracking-[0.2em] text-cream/60 uppercase">
             <span className="relative flex size-2">
               <span className="pulse-ring absolute inset-0 rounded-full bg-mint" />
@@ -31,7 +31,7 @@ export default function Hero() {
             Aquascience & aquafarm solutions / 01
           </p>
 
-          <h1 className="mt-5 text-[clamp(2.5rem,12vw,5.75rem)] leading-[0.92] font-bold tracking-[-0.05em] text-balance sm:mt-6 sm:text-[clamp(2.75rem,8vw,5.75rem)]">
+          <h1 className="mt-5 text-[clamp(2.5rem,12vw,5.75rem)] leading-[0.92] font-bold tracking-[-0.05em] text-balance sm:mt-6 sm:text-[clamp(2.75rem,8vw,5.75rem)] lg:text-[clamp(2.75rem,5.2vw,4.5rem)] xl:text-[clamp(2.75rem,6vw,5.75rem)]">
             <span className="pop-in block" style={{ animationDelay: "80ms" }}>
               Growing healthier aquatic life
             </span>
@@ -69,7 +69,7 @@ export default function Hero() {
           </div>
 
           <ul className="pop-in mt-8 grid gap-x-4 gap-y-2 text-sm text-cream/55 min-[390px]:grid-cols-2 sm:mt-9 sm:flex sm:flex-wrap sm:gap-x-6" style={{ animationDelay: "460ms" }}>
-            {["Fish & aquafarm focused", "Science-led solutions", "Built for sustainable growth"].map((s) => (
+            {["Established in 2021", "Research and technology led", "Built for sustainable growth"].map((s) => (
               <li key={s} className="flex items-center gap-2">
                 <Check className="size-4 text-mint" aria-hidden="true" />
                 {s}
@@ -78,7 +78,7 @@ export default function Hero() {
           </ul>
         </div>
 
-        <div className="pop-in min-w-0 xl:col-span-7" style={{ animationDelay: "300ms" }}>
+        <div className="pop-in min-w-0 lg:col-span-7" style={{ animationDelay: "300ms" }}>
           <HeroAnimation />
         </div>
       </div>

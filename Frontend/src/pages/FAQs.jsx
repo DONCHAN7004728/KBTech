@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Plus, Search } from "lucide-react";
+import { ArrowUpRight, Plus, Search } from "lucide-react";
 import PageHeader from "../components/PageHeader.jsx";
 import { useUI } from "../context/UIContext.jsx";
 
@@ -27,12 +27,27 @@ const FAQS = [
   {
     cat: "Team",
     q: "Who works on the website and AI/ML?",
-    a: "Arpan Patra, Kaushik Das, Lokenath Banarhee and Sayan Das work across server management, web development and AI/ML.",
+    a: "Arpan Patra, Kaushik Das, Lokenath Banarjee and Sayan work across server management, web development and AI/ML.",
   },
   {
     cat: "Company",
     q: "What is KBTech's mission?",
     a: "We aim to support healthier aquatic life through informed fish care, responsible aquafarm growth, cleaner water and dependable technology.",
+  },
+  {
+    cat: "Company",
+    q: "When was KBTech established?",
+    a: "KBTech PVT. LTD. was established in 2021 by Arindam Mondal.",
+  },
+  {
+    cat: "Company",
+    q: "What services does KBTech focus on?",
+    a: "KBTech focuses on aquafarming support, fish-health research and guidance, digital tools, web and AI/ML services, and medicine-manufacturing initiatives for the aquaculture sector.",
+  },
+  {
+    cat: "Company",
+    q: "Who are the directors of KBTech?",
+    a: "The directors of KBTech PVT. LTD. are Arindam Mondal and Suchandra Mondal.",
   },
   {
     cat: "Company",
@@ -64,11 +79,17 @@ export default function FAQs() {
   return (
     <>
       <PageHeader eyebrow="FAQs" title="Questions," accent="answered.">
-        Learn more about KBTech PVT. LTD., our aquascience work, our team and our vision for aquatic life.
+        Learn about KBTech PVT. LTD., established in 2021 by Arindam Mondal. Explore our company, directors,
+        aquafarming work, research, digital services, team and account access in one place.
       </PageHeader>
 
       <section className="bg-cream py-20 text-ink md:py-28">
         <div className="mx-auto max-w-4xl px-5 md:px-8">
+          <div className="mb-10 grid gap-px overflow-hidden rounded-[26px] border border-ink/10 bg-ink/10 sm:grid-cols-3">
+            <div className="bg-white p-5"><p className="font-mono text-[11px] tracking-[0.16em] text-emerald uppercase">Company</p><p className="mt-2 text-sm leading-relaxed text-ink/60">History, directors, mission and services.</p></div>
+            <div className="bg-white p-5"><p className="font-mono text-[11px] tracking-[0.16em] text-emerald uppercase">Knowledge</p><p className="mt-2 text-sm leading-relaxed text-ink/60">Aquafarming, research and digital support.</p></div>
+            <div className="bg-white p-5"><p className="font-mono text-[11px] tracking-[0.16em] text-emerald uppercase">Access</p><p className="mt-2 text-sm leading-relaxed text-ink/60">Account, workspace and contact help.</p></div>
+          </div>
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="relative md:w-80">
               <Search className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-ink/40" aria-hidden="true" />
@@ -166,6 +187,16 @@ export default function FAQs() {
             >
               Ask the assistant
             </button>
+          </div>
+
+          <div className="mt-8 rounded-[26px] border border-ink/10 bg-white p-7 sm:p-9">
+            <p className="font-mono text-[11px] tracking-[0.2em] text-emerald uppercase">More ways to connect</p>
+            <h2 className="mt-3 text-2xl font-bold tracking-tight">Need help beyond these answers?</h2>
+            <p className="mt-3 max-w-2xl leading-relaxed text-ink/60">Guests can ask the assistant about KBTech, its pages, directors and team. Sign in to use the Workspace for personalised fish-farming, disease and aquaculture guidance.</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <button type="button" onClick={() => openChat()} className="inline-flex h-11 items-center gap-2 rounded-xl bg-ink px-5 text-sm font-semibold text-cream hover:bg-emerald">Open assistant <ArrowUpRight className="size-4" aria-hidden="true" /></button>
+              <a href="/contact" className="inline-flex h-11 items-center rounded-xl border border-ink/15 px-5 text-sm font-semibold text-ink hover:border-emerald hover:text-emerald">Contact KBTech</a>
+            </div>
           </div>
         </div>
       </section>

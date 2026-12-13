@@ -49,6 +49,9 @@ export const clearAuthState = () => {
 
 
 const formatError = (data, fallback) => {
+  if (data?.errors && typeof data.errors === 'object') {
+    return Object.values(data.errors).flat().join(' ') || fallback;
+  }
   if (data?.error?.message) return data.error.message;
   if (Array.isArray(data?.detail)) {
     return data.detail.map(err => {
@@ -60,31 +63,7 @@ const formatError = (data, fallback) => {
   return data?.detail || data?.message || fallback;
 };
 
-const refreshAccessToken = async () => {
-  const storage = getTokenStorage();
-  const refreshToken = storage.getItem('refresh_token');
-  if (!refreshToken) return false;
-
-  try {
-    const response = await fetch(`${BASE_URL}/api/auth/refresh`, {
-      method: 'POST',
-      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-      body: JSON.stringify({ refresh_token: refreshToken }),
-    });
-
-    const data = await response.json().catch(() => null);
-    if (!response.ok || !data?.access_token) return false;
-
-    storage.setItem('access_token', data.access_token);
-    if (data.refresh_token) storage.setItem('refresh_token', data.refresh_token);
-    return true;
-  } catch {
-    return false;
-  }
-};
-
-
-export const apiRequest = async (endpoint, options = {}, retryOnUnauthorized = true) => {
+export const apiRequest = async (endpoint, options = {}) => {
   const { responseType = 'json', ...requestOptions } = options;
   const path = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
   const url = `${BASE_URL}${path}`;
@@ -106,12 +85,6 @@ export const apiRequest = async (endpoint, options = {}, retryOnUnauthorized = t
     if (response.status === 204) return null;
 
     
-    if (response.status === 401 && retryOnUnauthorized) {
-      if (await refreshAccessToken()) {
-        return apiRequest(endpoint, options, false);
-      }
-    }
-
     const data = response.ok && responseType === 'blob'
       ? await response.blob()
       : await response.json().catch(() => null);

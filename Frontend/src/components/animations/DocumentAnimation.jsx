@@ -21,21 +21,21 @@ function DocumentScene({ t }) {
   return (
     <div className="flex h-full items-center justify-center px-6">
       <div className="space-y-3" style={{ opacity: p, transform: `scale(${0.9 + p * 0.1})` }}>
-        <FileCard tone="light" ext="DOCX" accent="#8fb8ff" name="lecture-07-entropy.docx" meta="Word document · 18 pages" />
+        <FileCard tone="light" ext="DOCX" accent="#8fb8ff" name="pond-health-guide.docx" meta="Field guide · 18 pages" />
         <FileCard
           tone="light"
-          ext="PPTX"
+          ext="PDF"
           accent="#f2b54a"
-          name="slides-week-3.pptx"
-          meta="Presentation · 42 slides"
+          name="water-quality-checklist.pdf"
+          meta="Farm reference · 12 pages"
           style={{ opacity: seg(t, 0.35, 0.6) }}
         />
         <FileCard
           tone="light"
           ext="TXT"
           accent="#dcefe4"
-          name="my-notes.txt"
-          meta="Plain text · 3 KB"
+          name="farm-observations.txt"
+          meta="Field notes · 3 KB"
           style={{ opacity: seg(t, 0.5, 0.75) }}
         />
       </div>
@@ -47,7 +47,7 @@ function ConvertScene({ t }) {
   const p = seg(t, 0.15, 0.85);
   return (
     <div className="flex h-full flex-col items-center justify-center gap-4 px-6 sm:flex-row">
-      <FileCard tone="light" ext="DOCX" accent="#8fb8ff" name="lecture-07.docx" meta="Source" style={{ opacity: 1 - p * 0.5 }} />
+      <FileCard tone="light" ext="DOCX" accent="#8fb8ff" name="pond-health-guide.docx" meta="Source" style={{ opacity: 1 - p * 0.5 }} />
       <div className="flex flex-col items-center gap-2">
         <Arrow tone="light" className="rotate-90 sm:rotate-0" />
         <span className="font-mono text-[10px] text-ink/50 tabular-nums">{Math.round(p * 100)}%</span>
@@ -56,8 +56,8 @@ function ConvertScene({ t }) {
         tone="light"
         ext="PDF"
         accent="#5ff2b0"
-        name="lecture-07.pdf"
-        meta="Normalised · 18 pages"
+        name="pond-health-guide.pdf"
+        meta="Ready to search · 18 pages"
         style={{ opacity: seg(t, 0.5, 0.9), transform: `translateX(${(1 - ease(seg(t, 0.5, 0.9))) * 20}px)` }}
       />
     </div>
@@ -67,7 +67,7 @@ function ConvertScene({ t }) {
 function ParseScene({ t }) {
   const groups = [[0, 1, 2, 3], [5, 6, 7, 8, 9], [11, 12, 13]];
   const active = Math.min(2, Math.floor(t * 3));
-  const labels = ["Heading + intro", "Body paragraph", "Worked example"];
+  const labels = ["Water quality", "Stock health", "Feeding guidance"];
   return (
     <div className="flex h-full items-center justify-center gap-6 px-6 pt-10">
       <div className="w-36 sm:w-48">
@@ -192,12 +192,12 @@ function SpaceScene({ t }) {
 }
 
 const SCENES = [
-  { C: DocumentScene, eyebrow: "01 · Water", title: "Observe the pond environment" },
-  { C: ConvertScene, eyebrow: "02 · Fish", title: "Track fish health and growth" },
-  { C: ParseScene, eyebrow: "03 · Observe", title: "Read the signals that matter" },
-  { C: ChunkScene, eyebrow: "04 · Analyse", title: "Connect water, feed and stock" },
-  { C: EmbedScene, eyebrow: "05 · AI model", title: "Our model learns aquaculture patterns" },
-  { C: SpaceScene, eyebrow: "06 · Farm insight", title: "Clear guidance for the next decision" },
+  { C: DocumentScene, eyebrow: "01 · Documents", title: "Bring your aquaculture knowledge together" },
+  { C: ConvertScene, eyebrow: "02 · Prepare", title: "Documents are made ready to search" },
+  { C: ParseScene, eyebrow: "03 · Understand", title: "Useful farm topics are identified" },
+  { C: ChunkScene, eyebrow: "04 · Organise", title: "Related guidance keeps its context" },
+  { C: EmbedScene, eyebrow: "05 · Index", title: "Knowledge is indexed for the AI" },
+  { C: SpaceScene, eyebrow: "06 · Find", title: "Find relevant guidance when you ask" },
 ];
 
 export default function DocumentAnimation() {

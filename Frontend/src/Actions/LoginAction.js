@@ -2,7 +2,7 @@ import { apiRequest, clearAuthState, getAccessToken, saveTokens } from './api';
 
 export const login = async (email, password, remember = true) => {
   try {
-    const response = await apiRequest('/api/auth/login', {
+    const response = await apiRequest('/api/auth/login/', {
       method: 'POST',
       body: {
         email: email.trim().toLowerCase(),
@@ -46,11 +46,15 @@ export const resetPassword = async (reset_token, new_password) => {
 };
 
 export const getCurrentUser = async () => {
-  return await apiRequest('/api/me');
+  const response = await apiRequest('/api/auth/me/');
+  return response.user || response;
 };
 
 export const isAuthenticated = () => Boolean(getAccessToken());
 
 export const logout = () => {
+  // The local clear is immediate; the request invalidates the server session
+  // when the network is available.
+  apiRequest('/api/auth/logout/', { method: 'DELETE' }).catch(() => {});
   clearAuthState();
 };

@@ -8,9 +8,8 @@ import { useAuth } from "../context/AuthContext.jsx";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function Register() {
-  const { signUp, confirmSignUp, resendSignUpCode } = useAuth();
+  const { signUp } = useAuth();
   const [form, setForm] = useState({ name: "", email: "", password: "", confirm: "" });
-  const [otp, setOtp] = useState("");
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({ loading: false, message: "", stage: "register" });
 
@@ -31,36 +30,9 @@ export default function Register() {
     setStatus({ loading: true, message: "", stage: "register" });
     try {
       await signUp({ name: form.name.trim(), email: form.email.trim(), password: form.password });
-      setStatus({ loading: false, message: "", stage: "verify" });
-    } catch (err) {
-      setStatus({ loading: false, message: err.message, stage: "register" });
-    }
-  };
-
-  const onVerify = async (e) => {
-    e.preventDefault();
-    if (!/^\d{6}$/.test(otp)) {
-      setErrors({ otp: "Enter the 6-digit code sent to your email." });
-      return;
-    }
-
-    setErrors({});
-    setStatus({ loading: true, message: "", stage: "verify" });
-    try {
-      await confirmSignUp(form.email, otp);
       setStatus({ loading: false, message: "", stage: "done" });
     } catch (err) {
-      setStatus({ loading: false, message: err.message, stage: "verify" });
-    }
-  };
-
-  const onResend = async () => {
-    setStatus({ loading: true, message: "", stage: "verify" });
-    try {
-      await resendSignUpCode(form.email);
-      setStatus({ loading: false, message: "A new verification code has been sent.", stage: "verify" });
-    } catch (err) {
-      setStatus({ loading: false, message: err.message, stage: "verify" });
+      setStatus({ loading: false, message: err.message, stage: "register" });
     }
   };
 
@@ -71,72 +43,17 @@ export default function Register() {
           <span className="grid size-14 place-items-center rounded-2xl bg-mint text-ink">
             <MailCheck className="size-6" aria-hidden="true" />
           </span>
-          <h1 className="mt-6 text-3xl font-bold tracking-[-0.03em] text-ink">Your email is verified.</h1>
+          <h1 className="mt-6 text-3xl font-bold tracking-[-0.03em] text-ink">Your account is ready.</h1>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink/60">
-            Your account for <strong className="text-ink">{form.email}</strong> is ready. Sign in to continue.
+            Your account for <strong className="text-ink">{form.email}</strong> is ready. You can start using your workspace now.
           </p>
           <Link
-            to="/login"
+            to="/workspace"
             className="mt-8 inline-flex h-12 items-center gap-2 rounded-xl bg-ink px-6 font-semibold text-cream hover:bg-emerald"
           >
-            Go to sign in <ArrowRight className="size-4" aria-hidden="true" />
+            Go to workspace <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>
-      </AuthShell>
-    );
-  }
-
-  if (status.stage === "verify") {
-    return (
-      <AuthShell mode="register">
-        <p className="font-mono text-[11px] tracking-[0.22em] text-ink/45 uppercase">Email verification</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-[-0.03em] text-ink md:text-4xl">Check your inbox.</h1>
-        <p className="mt-3 text-sm leading-relaxed text-ink/60">
-          Enter the 6-digit code sent to <strong className="text-ink">{form.email}</strong>.
-        </p>
-
-        <form onSubmit={onVerify} noValidate className="mt-7 space-y-5">
-          <Field
-            label="Verification code"
-            type="text"
-            inputMode="numeric"
-            autoComplete="one-time-code"
-            maxLength={6}
-            placeholder="123456"
-            value={otp}
-            onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
-            error={errors.otp}
-          />
-
-          {status.message && (
-            <p role="status" className="rounded-xl border border-amber/50 bg-amber/10 px-4 py-3 text-sm text-ink/80">
-              {status.message}
-            </p>
-          )}
-
-          <button
-            type="submit"
-            disabled={status.loading}
-            className="group flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-ink font-semibold text-cream transition-colors hover:bg-emerald disabled:opacity-60"
-          >
-            {status.loading ? (
-              <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-            ) : (
-              <>
-                Verify email
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-              </>
-            )}
-          </button>
-          <button
-            type="button"
-            onClick={onResend}
-            disabled={status.loading}
-            className="w-full text-center text-sm font-semibold text-ink/60 hover:text-emerald disabled:opacity-60"
-          >
-            Resend verification code
-          </button>
-        </form>
       </AuthShell>
     );
   }
