@@ -5,11 +5,19 @@ import { useUI } from "../context/UIContext.jsx";
 
 export const CONTACT_EMAIL = "info@kananbiotech.com";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const TOPICS = ["General question", "Aquafarming partnership", "Research collaboration", "Product or medicine enquiry", "Account help"];
+const TOPICS = [
+  "General question",
+  "Fish-health guidance",
+  "Aquafarming partnership",
+  "Research collaboration",
+  "Product or medicine enquiry",
+  "Website feedback",
+  "Account help",
+];
 
 export default function ContactForm() {
   const { openChat } = useUI();
-  const [form, setForm] = useState({ name: "", email: "", topic: TOPICS[0], message: "" });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", topic: TOPICS[0], message: "" });
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -21,12 +29,16 @@ export default function ContactForm() {
     const next = {};
     if (form.name.trim().length < 2) next.name = "Please enter your name.";
     if (!EMAIL_RE.test(form.email.trim())) next.email = "Enter a valid email so we can reply.";
+    const phoneDigits = form.phone.replace(/\D/g, "");
+    if (form.phone.trim() && (phoneDigits.length < 7 || phoneDigits.length > 15)) {
+      next.phone = "Enter a valid phone number, including your country code if possible.";
+    }
     if (form.message.trim().length < 10) next.message = "Tell us a little more (at least 10 characters).";
     setErrors(next);
     if (Object.keys(next).length) return;
 
     const subject = `[${form.topic}] from ${form.name.trim()}`;
-    const body = `${form.message.trim()}\n\n— ${form.name.trim()} (${form.email.trim()})`;
+    const body = `${form.message.trim()}\n\n— ${form.name.trim()}\nEmail: ${form.email.trim()}\nPhone: ${form.phone.trim() || "Not provided"}`;
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setSent(true);
   };
@@ -49,8 +61,14 @@ export default function ContactForm() {
           Questions, ideas or <span className="text-emerald">feedback?</span>
         </h2>
         <p className="mt-6 max-w-md leading-relaxed text-pretty text-ink/60">
-          We welcome questions from fish farmers, aquaculture partners, researchers and organisations. Write to us
-          directly, or send the form and it&apos;ll open in your email app ready to go.
+          Our fish-health team can help you make informed decisions about fish health and farm management, supporting
+          healthier stock and sustainable farm returns. Results depend on your farm conditions, so guidance cannot
+          guarantee a particular profit.
+        </p>
+        <p className="mt-4 max-w-md leading-relaxed text-pretty text-ink/60">
+          To contact Arindam Mondal, use this form, enter a correct email address and mention his name in your message.
+          For partnership enquiries, include your phone number and our team will call you within 24 hours. Choose
+          <strong className="font-semibold text-ink"> Website feedback</strong> in the form to send comments about the site.
         </p>
 
         <div className="mt-10 space-y-3">
@@ -105,6 +123,18 @@ export default function ContactForm() {
             onChange={set("email")}
             error={errors.email}
           />
+          <Field
+            label="Phone number (optional)"
+            type="tel"
+            autoComplete="tel"
+            inputMode="tel"
+            placeholder="+91 98765 43210"
+            hint="Add your number if you would like a call back."
+            value={form.phone}
+            onChange={set("phone")}
+            error={errors.phone}
+            className="sm:col-span-2"
+          />
         </div>
 
         <fieldset className="mt-6">
@@ -136,7 +166,7 @@ export default function ContactForm() {
             maxLength={3000}
             aria-invalid={Boolean(errors.message)}
             aria-describedby={errors.message ? "contact-message-error" : undefined}
-            placeholder="What would you like to know?"
+            placeholder="Tell us about your question, partnership enquiry or website feedback."
             className={`w-full resize-y rounded-xl border bg-white px-4 py-3 text-sm text-ink outline-none placeholder:text-ink/35 focus:ring-4 focus-visible:outline-none ${
               errors.message ? "border-red-400 focus:ring-red-100" : "border-ink/12 focus:border-emerald focus:ring-emerald/10"
             }`}
@@ -150,7 +180,9 @@ export default function ContactForm() {
 
         <div className="mt-7 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-ink/45" aria-live="polite">
-            {sent ? "Your email app should open with the message ready to send." : "We usually reply within 1–2 days."}
+            {sent
+              ? "Your email app should open with the message ready to send. Please review and send it."
+              : "The form opens a message to info@kananbiotech.com in your email app."}
           </p>
           <button
             type="submit"

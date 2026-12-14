@@ -22,6 +22,11 @@ export default function CtaBand() {
               <h2 className="mt-5 max-w-2xl text-[clamp(2.25rem,5vw,4.25rem)] leading-[0.95] font-bold tracking-[-0.045em] text-balance">
                 Let&apos;s grow a <span className="text-mint">healthier blue future.</span>
               </h2>
+              <p className="mt-5 max-w-2xl leading-relaxed text-cream/65">
+                Connect with our fish-health team for guidance that can support healthier stock, stronger farm
+                decisions and sustainable profitability. Contact Arindam Mondal through our form; partnership
+                enquiries with a phone number receive a call from our team within 24 hours.
+              </p>
             </div>
             <div className="flex flex-col gap-3 min-[390px]:flex-row min-[390px]:flex-wrap">
               <Link
