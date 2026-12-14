@@ -44,6 +44,25 @@ WEBSITE_OVERVIEW = (
     "• Contact: send a question, partnership idea or aquaculture requirement to the team."
 )
 
+FISH_DOCTOR_REPLY = (
+    "Yes. KBTech's website confirms fish doctors and fish-health experts are available "
+    "to guide farmers on fish-health concerns and aquafarm management. To request direct "
+    "help, sign in and submit the Contact Us form with a valid email address and a "
+    "description of the concern; the website also lists info@kananbiotech.com. The "
+    "assistant provides general information only and cannot diagnose individual fish "
+    "or prescribe treatment."
+)
+FISH_HEALTH_PERSONAL_WORDS = {
+    'cure', 'diagnose', 'diagnosis', 'disease', 'diseases', 'dose', 'dosage',
+    'ill', 'medicine', 'medicines', 'my', 'sick', 'symptom', 'symptoms',
+    'treat', 'treatment',
+}
+FISH_DOCTOR_SERVICE_WORDS = {
+    'available', 'availability', 'avilable', 'company', 'contact', 'exist',
+    'exists', 'guide', 'guidance', 'have', 'help', 'kbtech', 'offer',
+    'offers', 'provide', 'service', 'services',
+}
+
 
 def contains_topic(text, topics):
     return any(
@@ -52,7 +71,31 @@ def contains_topic(text, topics):
     )
 
 
+def mentions_fish_health_professional(message):
+    words = set(re.findall(r"[a-z0-9]+", message.casefold()))
+    return (
+        "fish" in words
+        and bool(words & {"doctor", "doctors", "vet", "vets", "veterinarian", "veterinarians"})
+    ) or (
+        "fish" in words
+        and "health" in words
+        and bool(words & {"expert", "experts", "specialist", "specialists"})
+    ) or (
+        "aquatic" in words
+        and bool(words & {"vet", "vets", "veterinarian", "veterinarians"})
+    )
+
+
+def is_fish_doctor_service_question(message):
+    words = set(re.findall(r"[a-z0-9]+", message.casefold()))
+    if not mentions_fish_health_professional(message) or words & FISH_HEALTH_PERSONAL_WORDS:
+        return False
+    return len(words) <= 4 or bool(words & FISH_DOCTOR_SERVICE_WORDS)
+
+
 def is_company_question(message):
+    if mentions_fish_health_professional(message):
+        return is_fish_doctor_service_question(message)
     return contains_topic(message, COMPANY_TOPIC_WORDS)
 
 
@@ -77,6 +120,17 @@ def authenticated_user_id(request):
         return None
     session = get_database().sessions.find_one({'token': token, 'expires_at': {'$gt': timezone.now()}})
     return str(session['user_id']) if session else None
+
+
+def store_chat_turn(user_id, user_message, reply):
+    if not user_id:
+        return
+    now = timezone.now()
+    get_database().chat_messages.insert_many([
+        {'user_id': str(user_id), 'role': 'user', 'content': user_message, 'created_at': now},
+        {'user_id': str(user_id), 'role': 'assistant', 'content': reply, 'created_at': now},
+    ])
+
 
 def get_current_season():
     month = datetime.now().month
@@ -104,13 +158,7 @@ def forward_chat_to_rag(user_message, history, user_id, answer_mode, access):
 
     payload = response.json()
     payload['access'] = access
-    if user_id:
-        db = get_database()
-        now = timezone.now()
-        db.chat_messages.insert_many([
-            {'user_id': str(user_id), 'role': 'user', 'content': user_message, 'created_at': now},
-            {'user_id': str(user_id), 'role': 'assistant', 'content': payload.get('reply', ''), 'created_at': now},
-        ])
+    store_chat_turn(user_id, user_message, payload.get('reply', ''))
     return JsonResponse(payload)
 
 
@@ -133,6 +181,13 @@ def ai_chat_proxy(request):
         if not isinstance(history, list):
             return JsonResponse({'error': 'History must be a list.'}, status=400)
         history = history[-20:]
+
+        if is_fish_doctor_service_question(user_message):
+            store_chat_turn(user_id, user_message, FISH_DOCTOR_REPLY)
+            return JsonResponse({
+                'reply': FISH_DOCTOR_REPLY,
+                'access': 'member' if user_id else 'public',
+            })
 
         # Guests can access company information, but farm guidance requires sign-in.
         if not user_id and requires_sign_in(user_message):

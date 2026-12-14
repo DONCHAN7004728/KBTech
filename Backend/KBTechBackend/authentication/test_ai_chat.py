@@ -30,17 +30,43 @@ class AIChatAccessTests(SimpleTestCase):
 
     @patch("authentication.ai_views.authenticated_user_id", return_value=None)
     @patch("authentication.ai_views.requests.post")
-    def test_guest_company_question_uses_website_knowledge(self, post, _authenticated_user_id):
-        rag_response = Mock(status_code=200)
-        rag_response.json.return_value = {"reply": "Yes, KBTech fish doctors are available for guidance."}
-        post.return_value = rag_response
-
-        status, payload = self.post_chat("Are fish doctors available at KBTech?")
+    def test_guest_fish_doctor_question_gets_verified_answer_even_if_rag_has_no_match(
+        self, post, _authenticated_user_id
+    ):
+        status, payload = self.post_chat("Fish doctor avilable.?")
 
         self.assertEqual(status, 200)
         self.assertEqual(payload["access"], "public")
-        self.assertIn("fish doctors are available", payload["reply"])
-        self.assertEqual(post.call_args.kwargs["json"]["answer_mode"], "company")
+        self.assertIn("Yes.", payload["reply"])
+        self.assertIn("fish-health experts are available", payload["reply"])
+        self.assertIn("info@kananbiotech.com", payload["reply"])
+        post.assert_not_called()
+
+    @patch("authentication.ai_views.authenticated_user_id", return_value=None)
+    @patch("authentication.ai_views.requests.post")
+    def test_guest_personal_fish_health_question_still_requires_sign_in(
+        self, post, _authenticated_user_id
+    ):
+        status, payload = self.post_chat("My fish is sick; can a doctor prescribe medicine?")
+
+        self.assertEqual(status, 200)
+        self.assertEqual(payload["access"], "sign_in_required")
+        self.assertIn("sign in", payload["reply"].lower())
+        post.assert_not_called()
+
+    @patch("authentication.ai_views.get_database")
+    @patch("authentication.ai_views.requests.post")
+    @patch("authentication.ai_views.authenticated_user_id", return_value="user-1")
+    def test_member_fish_doctor_question_gets_verified_answer(
+        self, _authenticated_user_id, post, get_database
+    ):
+        status, payload = self.post_chat("Are fish doctors available at KBTech?")
+
+        self.assertEqual(status, 200)
+        self.assertEqual(payload["access"], "member")
+        self.assertIn("Yes.", payload["reply"])
+        post.assert_not_called()
+        get_database.return_value.chat_messages.insert_many.assert_called_once()
 
     @patch("authentication.ai_views.authenticated_user_id", return_value="user-1")
     @patch("authentication.ai_views.requests.post")
