@@ -2,7 +2,7 @@
 # ─────────────────────────────────────────────────────────────
 import os
 # Use relative import to avoid conflict with 'config' package in site-packages
-from ..config import PDF_DIR, WEB_LINKS_FILE, TOP_K_RESULTS
+from ..config import PDF_DIR, VECTOR_STORE_BACKEND, WEB_LINKS_FILE, TOP_K_RESULTS
 
 from .loader    import load_dataset
 from .chunker   import chunk_pages
@@ -27,28 +27,32 @@ class RAGPipeline:
     def initialize(self, force_rebuild=False) -> dict:
         """
         Smart initialization:
-        - If vector store exists on disk and not forcing rebuild → load it
+        - If a vector store exists and not forcing rebuild → load it
         - Otherwise → build from dataset
         """
         downloaded_from_drive = False
         if not force_rebuild:
-            try:
-                downloaded_from_drive = download_drive_vector_store()
-            except Exception as e:
-                self.status_msg = f"❌ Google Drive vector store download failed: {e}"
-                return {
-                    "success": False,
-                    "message": self.status_msg,
-                    "chunks": 0,
-                    "source": "error",
-                }
+            if VECTOR_STORE_BACKEND != "mongodb":
+                try:
+                    downloaded_from_drive = download_drive_vector_store()
+                except Exception as e:
+                    self.status_msg = f"❌ Google Drive vector store download failed: {e}"
+                    return {
+                        "success": False,
+                        "message": self.status_msg,
+                        "chunks": 0,
+                        "source": "error",
+                    }
 
             if index_exists():
                 self.index, self.chunks = load_index()
                 if self.index is not None:
                     self.ready = True
                     self.total_chunks = len(self.chunks)
-                    source_label = "Google Drive" if downloaded_from_drive else "local cache"
+                    if VECTOR_STORE_BACKEND == "mongodb":
+                        source_label = "MongoDB"
+                    else:
+                        source_label = "Google Drive" if downloaded_from_drive else "local cache"
                     self.status_msg = (
                         f"✅ Dataset loaded from {source_label} — "
                         f"{self.total_chunks} knowledge chunks ready"
@@ -57,7 +61,11 @@ class RAGPipeline:
                         "success": True,
                         "message": self.status_msg,
                         "chunks": self.total_chunks,
-                        "source": "drive" if downloaded_from_drive else "cache",
+                        "source": (
+                            "mongodb"
+                            if VECTOR_STORE_BACKEND == "mongodb"
+                            else "drive" if downloaded_from_drive else "cache"
+                        ),
                     }
 
         # Build pipeline: PDF/Web -> pages-> chunks-> embeddings-> index

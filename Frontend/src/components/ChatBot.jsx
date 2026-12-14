@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { ArrowUp, ChevronDown, RotateCcw, Sparkles, X } from "lucide-react";
+import { Link } from "react-router-dom";
 import { LogoMark } from "./Logo.jsx";
 import { useUI } from "../context/UIContext.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
@@ -14,7 +15,7 @@ const GREETING = {
 
 const GUEST_SUGGESTIONS = [
   "What does KBTech do?",
-  "Who founded KBTech?",
+  "Who are KBTech's directors?",
   "Who manages the website and AI/ML work?",
   "How do I create an account?",
 ];
@@ -116,12 +117,18 @@ export default function ChatBot() {
     try {
       await streamChat(history, {
         signal: controller.signal,
-        onToken: (full) => {
+        onToken: (full, access) => {
           setStatus("streaming");
           setMessages((prev) => {
             const exists = prev.some((m) => m.id === replyId);
-            if (exists) return prev.map((m) => (m.id === replyId ? { ...m, content: full } : m));
-            return [...prev, { id: replyId, role: "assistant", content: full }];
+            const reply = {
+              id: replyId,
+              role: "assistant",
+              content: full,
+              requiresSignIn: access === "sign_in_required",
+            };
+            if (exists) return prev.map((m) => (m.id === replyId ? reply : m));
+            return [...prev, reply];
           });
         },
       });
@@ -220,6 +227,15 @@ export default function ChatBot() {
                 <LogoMark tone="light" className="mt-0.5 size-7 shrink-0" />
                 <div className="max-w-[85%] rounded-2xl rounded-tl-md bg-sage/70 px-4 py-3 text-[14px] leading-relaxed">
                   <MessageText text={m.content} />
+                  {m.requiresSignIn && (
+                    <Link
+                      to="/login"
+                      onClick={() => setChatOpen(false)}
+                      className="mt-3 inline-flex rounded-full bg-emerald px-4 py-2 text-sm font-semibold text-cream transition-colors hover:bg-ink"
+                    >
+                      Sign in
+                    </Link>
+                  )}
                 </div>
               </div>
             ) : (

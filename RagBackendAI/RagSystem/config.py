@@ -52,6 +52,14 @@ VECTOR_STORE_DIR   = RAG_BASE_DIR / "vector_store"
 FAISS_INDEX_FILE   = VECTOR_STORE_DIR / "index.faiss"
 CHUNKS_FILE        = VECTOR_STORE_DIR / "chunks.pkl"
 
+# Optional MongoDB Atlas vector store. FAISS remains the default when no
+# dedicated RAG MongoDB URI is configured.
+RAG_MONGODB_URI         = os.getenv("RAG_MONGODB_URI", "").strip()
+RAG_MONGODB_DB_NAME     = os.getenv("RAG_MONGODB_DB_NAME", "rag_vectors").strip()
+RAG_MONGODB_COLLECTION  = os.getenv("RAG_MONGODB_COLLECTION", "chunks").strip()
+RAG_MONGODB_INDEX_NAME  = os.getenv("RAG_MONGODB_INDEX_NAME", "rag_vector_index").strip()
+VECTOR_STORE_BACKEND    = "mongodb" if RAG_MONGODB_URI else "faiss"
+
 # Embedding model
 EMBEDDING_MODEL    = "all-MiniLM-L6-v2"
 

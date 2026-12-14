@@ -15,18 +15,25 @@ RAG_BACKEND_URL = os.getenv('RAG_BACKEND_URL', 'http://localhost:8001')
 # Guests can use the assistant to navigate and learn about KBTech. Practical
 # aquaculture advice is deliberately restricted to signed-in accounts.
 FISH_TOPIC_WORDS = {
-    'fish', 'fishing', 'aquaculture', 'aqua farm', 'aquafarm', 'pond',
-    'disease', 'diseases', 'treatment', 'symptom', 'symptoms', 'feed',
-    'feeding', 'water quality', 'ph', 'ammonia', 'biofloc', 'fingerling',
-    'hatchery', 'tilapia', 'carp', 'catfish', 'shrimp', 'mortality',
+    'fish', 'fishing', 'aquaculture', 'aqua farm', 'aquafarm', 'farm',
+    'farming', 'pond', 'disease', 'diseases', 'treatment', 'symptom',
+    'symptoms', 'feed', 'feeding', 'water quality', 'ph', 'ammonia',
+    'biofloc', 'fingerling', 'hatchery', 'tilapia', 'carp', 'catfish',
+    'shrimp', 'mortality',
 }
 
 COMPANY_TOPIC_WORDS = {
-    'kbtech', 'company', 'about', 'director', 'directors', 'founder', 'founded',
-    'team', 'website', 'page', 'pages', 'contact', 'workspace', 'account',
-    'sign in', 'sign up', 'login', 'register', 'medicine manufacturing', 'research',
-    'service', 'services', 'who are you', 'who is',
+    'kbtech', 'company', 'director', 'directors', 'founder', 'founded',
+    'team', 'website', 'websites', 'page', 'pages', 'contact', 'workspace',
+    'account', 'sign in', 'sign up', 'login', 'register',
+    'medicine manufacturing', 'arpan', 'kaushik', 'lokenath', 'sayan',
 }
+
+COMPANY_TEAM = (
+    'KBTech’s AI/ML and web-development team includes Arpan Patra, Kaushik Das, '
+    'Lokenath Banarjee and Sayan. The team builds and maintains the website, '
+    'workspace, digital services and AI-supported aquaculture tools.'
+)
 
 WEBSITE_OVERVIEW = (
     "KBTech PVT. LTD. is an aquafarming and aquascience company established in 2021. "
@@ -41,14 +48,28 @@ WEBSITE_OVERVIEW = (
 )
 
 
+def contains_topic(text, topics):
+    return any(
+        re.search(rf'(?<!\w){re.escape(topic)}(?!\w)', text, re.IGNORECASE)
+        for topic in topics
+    )
+
+
+def is_company_question(message):
+    return contains_topic(message, COMPANY_TOPIC_WORDS)
+
+
+def requires_sign_in(message):
+    return contains_topic(message, FISH_TOPIC_WORDS) and not is_company_question(message)
+
+
 def public_company_reply(message):
     """Answer public website questions without invoking the private RAG system."""
     text = message.lower()
-    is_company_question = any(word in text for word in COMPANY_TOPIC_WORDS)
-    if any(word in text for word in FISH_TOPIC_WORDS) and not is_company_question:
+    if requires_sign_in(message):
         return (
-            "Fish-farming and aquaculture guidance is available in the KBTech workspace. "
-            "Please sign in or create an account, then I can help with your question."
+            "Fish-farming and aquaculture guidance is available to signed-in users. "
+            "Please sign in or create an account to ask this question."
         )
     if any(word in text for word in ('founder', 'founded', 'arindam', 'director', 'suchandra')):
         return (
@@ -56,11 +77,8 @@ def public_company_reply(message):
             'The company directors are Arindam Mondal and Suchandra Mondal. '
             'Their vision is to support fish farmers through research, practical fish-health guidance, aquafarming support and responsible growth.'
         )
-    if any(word in text for word in ('team', 'website', 'ai/ml', 'ai ', 'server', 'developer', 'developers')):
-        return (
-            'KBTech’s AI/ML and web-development team includes Arpan Patra, Kaushik Das, Lokenath Banarjee and Sayan. '
-            'The team builds and maintains the website, workspace, digital services and AI-supported aquaculture tools.'
-        )
+    if any(word in text for word in ('team', 'website', 'ai/ml', 'ai ', 'server', 'developer', 'developers', 'arpan', 'kaushik', 'lokenath', 'sayan')):
+        return COMPANY_TEAM
     if any(word in text for word in ('contact', 'email', 'partner', 'partnership')):
         return 'You can use the Contact us page to send KBTech a question, partnership idea or aquaculture requirement.'
     if any(word in text for word in ('workspace', 'account', 'sign in', 'sign up', 'login', 'register')):
@@ -108,7 +126,19 @@ def ai_chat_proxy(request):
         # Do not send guest questions to RAG. This avoids exposing farm advice
         # without an account and keeps public replies grounded in website data.
         if not user_id:
-            return JsonResponse({'reply': public_company_reply(user_message), 'access': 'public'})
+            access = 'sign_in_required' if requires_sign_in(user_message) else 'public'
+            return JsonResponse({
+                'reply': public_company_reply(user_message),
+                'access': access,
+            })
+
+        # The RAG prompt is intentionally aquaculture-only; answer company
+        # questions from published website information instead.
+        if is_company_question(user_message):
+            return JsonResponse({
+                'reply': public_company_reply(user_message),
+                'access': 'member',
+            })
 
         response = requests.post(
             f"{RAG_BACKEND_URL}/api/chat/",

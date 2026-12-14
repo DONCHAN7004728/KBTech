@@ -6,7 +6,7 @@ RAG service is not exposed to the browser directly.
 ## Local setup
 
 1. Copy `Backend/.env.example` to `Backend/.env` and set MongoDB plus the RAG URL.
-2. Copy `RagBackendAI/.env.example` to `RagBackendAI/.env` and set a Groq key.
+2. Copy `RagBackendAI/.env.example` to `RagBackendAI/.env` and set a Groq key. To store RAG vectors in a separate MongoDB Atlas database, set `RAG_MONGODB_URI` (see [RAG deployment setup](RagBackendAI/RENDER_DEPLOYMENT.md)).
 3. Copy `Frontend/.env.example` to `Frontend/.env` (or set it to your deployed backend URL).
 4. Start RAG: `cd RagBackendAI; python manage.py runserver 8001`.
 5. Start API: `cd Backend/KBTechBackend; python manage.py runserver 8000`.

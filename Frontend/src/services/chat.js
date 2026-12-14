@@ -21,6 +21,6 @@ export async function streamChat(messages, { onToken, signal }) {
     throw new Error(payload.error || "The assistant is unavailable right now. Please try again in a moment.");
   }
   const reply = payload.reply || "I couldn't generate an answer just now.";
-  onToken(reply);
+  onToken(reply, payload.access);
   return reply;
 }
