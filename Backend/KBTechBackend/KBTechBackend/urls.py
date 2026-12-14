@@ -16,9 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import include, path
+from authentication.views import contact_submit
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/auth/', include('authentication.urls')),
     path('api/ai/', include('authentication.ai_urls')),
+    path('api/contact/', contact_submit, name='contact-submit'),
 ]

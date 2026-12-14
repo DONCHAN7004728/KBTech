@@ -1,7 +1,10 @@
 import { useState } from "react";
 import { ArrowUpRight, Check, Copy, Mail, MessageCircle } from "lucide-react";
+import { useLocation, useNavigate } from "react-router-dom";
 import Field from "./auth/Field.jsx";
 import { useUI } from "../context/UIContext.jsx";
+import { apiRequest } from "../Actions/api.js";
+import { useAuth } from "../context/AuthContext.jsx";
 
 export const CONTACT_EMAIL = "info@kananbiotech.com";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -16,16 +19,26 @@ const TOPICS = [
 ];
 
 export default function ContactForm() {
-  const { openChat } = useUI();
+  const { openChat, showToast } = useUI();
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
   const [form, setForm] = useState({ name: "", email: "", phone: "", topic: TOPICS[0], message: "" });
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
+    if (!user) {
+      navigate("/login", { state: { from: location.pathname } });
+      return;
+    }
+
     const next = {};
     if (form.name.trim().length < 2) next.name = "Please enter your name.";
     if (!EMAIL_RE.test(form.email.trim())) next.email = "Enter a valid email so we can reply.";
@@ -37,10 +50,36 @@ export default function ContactForm() {
     setErrors(next);
     if (Object.keys(next).length) return;
 
-    const subject = `[${form.topic}] from ${form.name.trim()}`;
-    const body = `${form.message.trim()}\n\n— ${form.name.trim()}\nEmail: ${form.email.trim()}\nPhone: ${form.phone.trim() || "Not provided"}`;
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    setSending(true);
+    setSubmitError("");
+    try {
+      await apiRequest("/api/contact/", {
+        method: "POST",
+        body: {
+          name: form.name.trim(),
+          email: form.email.trim().toLowerCase(),
+          phone: form.phone.trim(),
+          topic: form.topic,
+          message: form.message.trim(),
+        },
+      });
+      setSent(true);
+      showToast(
+        `We sent a confirmation to ${form.email.trim()}. Please check your inbox and spam/junk folder.`,
+        { title: form.topic === "Website feedback" ? "Feedback sent" : "Mail sent" },
+      );
+    } catch (error) {
+      setSubmitError(error.message || "We could not send your message. Please try again later.");
+    } finally {
+      setSending(false);
+    }
+  };
+
+  const sendAnotherRequest = () => {
+    setForm({ name: "", email: "", phone: "", topic: TOPICS[0], message: "" });
+    setErrors({});
+    setSubmitError("");
+    setSent(false);
   };
 
   const copy = async () => {
@@ -111,6 +150,32 @@ export default function ContactForm() {
         </div>
       </div>
 
+      {sent ? (
+        <section
+          aria-live="polite"
+          className="flex flex-col items-start justify-center rounded-[28px] border border-emerald/20 bg-white p-8 sm:p-12 lg:col-span-7"
+        >
+          <span className="grid size-14 place-items-center rounded-2xl bg-mint text-ink">
+            <Check className="size-6" aria-hidden="true" />
+          </span>
+          <h3 className="mt-6 text-2xl font-bold tracking-[-0.03em] text-ink">Request received.</h3>
+          <p className="mt-3 max-w-lg text-sm leading-relaxed text-ink/65">
+            Our partners will get in touch soon using the email address{form.phone ? " and phone number" : ""} you provided.
+          </p>
+          <div className="mt-5 space-y-1 text-sm text-ink/55">
+            <p>Email: {form.email}</p>
+            {form.phone && <p>Phone: {form.phone}</p>}
+          </div>
+          <button
+            type="button"
+            onClick={sendAnotherRequest}
+            className="group mt-8 inline-flex h-12 items-center gap-2 rounded-xl bg-ink px-6 font-semibold text-cream transition-colors hover:bg-emerald"
+          >
+            Send another request
+            <ArrowUpRight className="size-4 transition-transform group-hover:rotate-45" aria-hidden="true" />
+          </button>
+        </section>
+      ) : (
       <form onSubmit={onSubmit} noValidate className="rounded-[28px] border border-ink/10 bg-white p-6 sm:p-9 lg:col-span-7">
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="Your name" autoComplete="name" placeholder="Aarav Sen" value={form.name} onChange={set("name")} error={errors.name} />
@@ -180,19 +245,20 @@ export default function ContactForm() {
 
         <div className="mt-7 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-ink/45" aria-live="polite">
-            {sent
-              ? "Your email app should open with the message ready to send. Please review and send it."
-              : "The form opens a message to info@kananbiotech.com in your email app."}
+            Your message will be emailed to the KBTech team.
           </p>
           <button
             type="submit"
-            className="group inline-flex h-12 items-center gap-2 rounded-xl bg-ink px-6 font-semibold text-cream transition-colors hover:bg-emerald"
+            disabled={sending}
+            className="group inline-flex h-12 items-center gap-2 rounded-xl bg-ink px-6 font-semibold text-cream transition-colors hover:bg-emerald disabled:opacity-60"
           >
-            Send message
+            {sending ? "Sending..." : "Send message"}
             <ArrowUpRight className="size-4 transition-transform group-hover:rotate-45" aria-hidden="true" />
           </button>
         </div>
+        {submitError && <p role="alert" className="mt-4 text-sm text-red-600">{submitError}</p>}
       </form>
+      )}
     </div>
   );
 }

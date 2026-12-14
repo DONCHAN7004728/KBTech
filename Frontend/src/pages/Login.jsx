@@ -4,11 +4,13 @@ import { ArrowRight, Loader2 } from "lucide-react";
 import AuthShell from "../components/auth/AuthShell.jsx";
 import Field from "../components/auth/Field.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
+import { useUI } from "../context/UIContext.jsx";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function Login() {
   const { signIn } = useAuth();
+  const { showToast } = useUI();
   const navigate = useNavigate();
   const location = useLocation();
   // Keep users signed in across browser restarts unless they explicitly opt out.
@@ -30,7 +32,8 @@ export default function Login() {
 
     setStatus({ loading: true, message: "" });
     try {
-      await signIn({ email: form.email.trim(), password: form.password, remember: form.remember });
+      const currentUser = await signIn({ email: form.email.trim(), password: form.password, remember: form.remember });
+      showToast(`Welcome back, ${currentUser.name || currentUser.email || "to KBTech"}.`, { title: "Login successful" });
       navigate(location.state?.from || "/dashboard", { replace: true });
     } catch (err) {
       setStatus({ loading: false, message: err.message });
@@ -73,7 +76,7 @@ export default function Login() {
             />
             Remember me
           </label>
-          <Link to="/contact" className="text-sm font-semibold text-ink/70 hover:text-emerald">
+          <Link to="/forgot-password" className="text-sm font-semibold text-ink/70 hover:text-emerald">
             Forgot password?
           </Link>
         </div>

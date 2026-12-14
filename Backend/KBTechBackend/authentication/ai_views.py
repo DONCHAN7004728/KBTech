@@ -3,6 +3,7 @@ import requests
 import json
 import re
 from datetime import datetime
+from django.utils import timezone
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from rest_framework.decorators import api_view, permission_classes
@@ -74,7 +75,7 @@ def authenticated_user_id(request):
     token = request.headers.get('Authorization', '').removeprefix('Bearer ')
     if not token:
         return None
-    session = get_database().sessions.find_one({'token': token, 'expires_at': {'$gt': datetime.utcnow()}})
+    session = get_database().sessions.find_one({'token': token, 'expires_at': {'$gt': timezone.now()}})
     return str(session['user_id']) if session else None
 
 def get_current_season():
@@ -105,7 +106,7 @@ def forward_chat_to_rag(user_message, history, user_id, answer_mode, access):
     payload['access'] = access
     if user_id:
         db = get_database()
-        now = datetime.utcnow()
+        now = timezone.now()
         db.chat_messages.insert_many([
             {'user_id': str(user_id), 'role': 'user', 'content': user_message, 'created_at': now},
             {'user_id': str(user_id), 'role': 'assistant', 'content': payload.get('reply', ''), 'created_at': now},
@@ -235,7 +236,7 @@ def get_seasonal_advice(request):
                 }
                 get_database().seasonal_disease_advice.update_one(
                     {'date': advice['date'], 'season': season},
-                    {'$set': {**advice, 'updated_at': datetime.utcnow()}},
+                    {'$set': {**advice, 'updated_at': timezone.now()}},
                     upsert=True,
                 )
                 return JsonResponse(advice)
@@ -252,7 +253,7 @@ def get_seasonal_advice(request):
         }
         get_database().seasonal_disease_advice.update_one(
             {'date': advice['date'], 'season': season},
-            {'$set': {**advice, 'updated_at': datetime.utcnow()}},
+            {'$set': {**advice, 'updated_at': timezone.now()}},
             upsert=True,
         )
         return JsonResponse(advice)

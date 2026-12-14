@@ -8,6 +8,7 @@ import Layout from "./components/Layout.jsx";
 import About from "./pages/About.jsx";
 import Contact from "./pages/Contact.jsx";
 import FAQs from "./pages/FAQs.jsx";
+import ForgotPassword from "./pages/ForgotPassword.jsx";
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
 import Workspace from "./pages/Workspace.jsx";
@@ -27,6 +28,7 @@ createRoot(document.getElementById("root")).render(
               <Route path="contact" element={<Contact />} />
               <Route path="faqs" element={<FAQs />} />
               <Route path="login" element={<Login />} />
+              <Route path="forgot-password" element={<ForgotPassword />} />
               <Route path="register" element={<Register />} />
               <Route path="dashboard" element={<Workspace />} />
               <Route path="workspace" element={<Workspace />} />

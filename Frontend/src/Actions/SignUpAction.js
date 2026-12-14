@@ -17,4 +17,9 @@ export const register = async (name, email, password) => {
   }
 }
 
-// .............................. MailVerify ....................
+export const verifySignupOTP = async (email, otp) => {
+  return await apiRequest('/api/auth/verify-signup-otp/', {
+    method: 'POST',
+    body: { email: email.trim().toLowerCase(), otp: otp.trim() },
+  }, false)
+}
