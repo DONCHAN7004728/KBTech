@@ -29,22 +29,36 @@ class AIChatAccessTests(SimpleTestCase):
         self.assertIn("sign in", payload["reply"].lower())
 
     @patch("authentication.ai_views.authenticated_user_id", return_value=None)
-    def test_guest_can_get_public_director_information(self, _authenticated_user_id):
-        status, payload = self.post_chat("Who is a director in this company?")
+    @patch("authentication.ai_views.requests.post")
+    def test_guest_company_question_uses_website_knowledge(self, post, _authenticated_user_id):
+        rag_response = Mock(status_code=200)
+        rag_response.json.return_value = {"reply": "Yes, KBTech fish doctors are available for guidance."}
+        post.return_value = rag_response
+
+        status, payload = self.post_chat("Are fish doctors available at KBTech?")
 
         self.assertEqual(status, 200)
         self.assertEqual(payload["access"], "public")
-        self.assertIn("Arindam Mondal and Suchandra Mondal", payload["reply"])
+        self.assertIn("fish doctors are available", payload["reply"])
+        self.assertEqual(post.call_args.kwargs["json"]["answer_mode"], "company")
 
     @patch("authentication.ai_views.authenticated_user_id", return_value="user-1")
-    def test_member_company_question_uses_published_company_information(
-        self, _authenticated_user_id
+    @patch("authentication.ai_views.requests.post")
+    @patch("authentication.ai_views.get_database")
+    def test_member_company_question_uses_website_knowledge(
+        self, get_database, post, _authenticated_user_id
     ):
+        rag_response = Mock(status_code=200)
+        rag_response.json.return_value = {"reply": "KBTech directors are Arindam and Suchandra."}
+        post.return_value = rag_response
+
         status, payload = self.post_chat("Who is a director in this company?")
 
         self.assertEqual(status, 200)
         self.assertEqual(payload["access"], "member")
-        self.assertIn("Arindam Mondal and Suchandra Mondal", payload["reply"])
+        self.assertIn("Arindam and Suchandra", payload["reply"])
+        self.assertEqual(post.call_args.kwargs["json"]["answer_mode"], "company")
+        get_database.return_value.chat_messages.insert_many.assert_called_once()
 
     @patch("authentication.ai_views.get_database")
     @patch("authentication.ai_views.requests.post")
@@ -61,4 +75,5 @@ class AIChatAccessTests(SimpleTestCase):
         self.assertEqual(status, 200)
         self.assertEqual(payload["reply"], "Aquaculture answer")
         post.assert_called_once()
+        self.assertEqual(post.call_args.kwargs["json"]["answer_mode"], "aquaculture")
         get_database.return_value.chat_messages.insert_many.assert_called_once()

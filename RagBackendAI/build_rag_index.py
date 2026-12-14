@@ -7,7 +7,7 @@ from RagSystem.rag.pipeline import RAGPipeline
 
 
 def main():
-    result = RAGPipeline().initialize()
+    result = RAGPipeline().initialize(force_rebuild=True)
     if not result['success']:
         raise SystemExit(result['message'])
     print(result['message'])

@@ -51,11 +51,14 @@ configured collection, using the configured index name, with this definition
 }
 ```
 
-The RAG service builds and persists the vectors from its dataset when the
-MongoDB store is empty. Do not configure public Google Drive FAISS files for
-this mode. Rebuilds retain older generations so a failed or concurrent rebuild
-cannot remove the currently active vectors; remove old generations only during
-planned database maintenance.
+The RAG build command fetches company facts from
+`COMPANY_WEBSITE_URL` (defaults to `https://kbtech-3.onrender.com/`) at
+`/company-knowledge.json`, then rebuilds the vector store with the fish and
+company content. Deploy the frontend first so this public JSON file is
+available, then deploy the RAG service to refresh its index. The frontend source
+for this document is `Frontend/public/company-knowledge.json`. MongoDB rebuilds
+publish a complete new generation before removing prior generations. Do not
+configure public Google Drive FAISS files for this mode.
 
 To load a prebuilt vector store from Google Drive instead of rebuilding it,
 upload `index.faiss` and `chunks.pkl` from the same index build. Set both files

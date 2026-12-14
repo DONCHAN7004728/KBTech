@@ -44,6 +44,11 @@ DATA_DIR           = DATA_ROOT / "FishAquafarming"  # legacy cache location
 PDF_DIR            = DATA_ROOT
 WEB_LINKS_FILE     = DATA_ROOT
 
+# Public structured company content served by the KBTech website.
+COMPANY_WEBSITE_URL = os.getenv(
+    "COMPANY_WEBSITE_URL", "https://kbtech-3.onrender.com/"
+).strip()
+
 # Storage for User Queries & AI Answers
 EXCEL_CACHE_FILE   = DATA_DIR / "ChatHistory_Cache.xlsx"
 

@@ -3,7 +3,7 @@
 from groq import Groq
 # Use relative imports to avoid conflicts with global packages
 from .config import DEFAULT_MODEL, MAX_TOKENS, TEMPERATURE
-from .prompt_builder import build_api_messages
+from .prompt_builder import SYSTEM_PROMPT, build_api_messages
 
 def create_client(api_key: str):
     if not api_key or not api_key.strip():
@@ -13,7 +13,13 @@ def create_client(api_key: str):
     except Exception:
         return None
 
-def get_response(client, conversation, rag_results=None, model=DEFAULT_MODEL):
+def get_response(
+    client,
+    conversation,
+    rag_results=None,
+    model=DEFAULT_MODEL,
+    system_prompt=SYSTEM_PROMPT,
+):
     """
     Calls Groq API with RAG context.
     """
@@ -24,6 +30,7 @@ def get_response(client, conversation, rag_results=None, model=DEFAULT_MODEL):
         messages = build_api_messages(
             conversation = conversation,
             rag_results  = rag_results or [],
+            system_prompt = system_prompt,
         )
 
         response = client.chat.completions.create(
@@ -38,7 +45,13 @@ def get_response(client, conversation, rag_results=None, model=DEFAULT_MODEL):
         return "", f"API Error: {str(e)}"
 
 
-def get_response_with_failover(api_keys, conversation, rag_results=None, model=DEFAULT_MODEL):
+def get_response_with_failover(
+    api_keys,
+    conversation,
+    rag_results=None,
+    model=DEFAULT_MODEL,
+    system_prompt=SYSTEM_PROMPT,
+):
     """Try configured Groq keys in order when a key is invalid or out of quota.
 
     The keys themselves are never logged or returned to the caller.
@@ -50,7 +63,9 @@ def get_response_with_failover(api_keys, conversation, rag_results=None, model=D
     last_error = "Groq request failed."
     for index, api_key in enumerate(keys, start=1):
         client = create_client(api_key)
-        reply, error = get_response(client, conversation, rag_results, model)
+        reply, error = get_response(
+            client, conversation, rag_results, model, system_prompt
+        )
         if not error:
             return reply, ""
 

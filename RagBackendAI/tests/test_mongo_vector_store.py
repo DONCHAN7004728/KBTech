@@ -15,6 +15,13 @@ class FakeCollection:
     def insert_many(self, documents):
         self.documents.extend(documents)
 
+    def delete_many(self, query):
+        self.documents = [
+            document
+            for document in self.documents
+            if document["generation"] == query["generation"]["$ne"]
+        ]
+
     def find(self, query, projection):
         return [
             {"chunk": document["chunk"]}
@@ -78,6 +85,19 @@ class MongoVectorStoreTests(unittest.TestCase):
             [[1.0, 0.0], [0.0, 1.0]],
         )
         self.assertTrue(retriever.index_exists())
+
+    def test_rebuild_replaces_old_generation_without_growing_the_collection(self):
+        chunks = [{"text": "current"}]
+        embeddings = np.array([[1.0, 0.0]], dtype=np.float32)
+
+        retriever.build_index(chunks, embeddings)
+        retriever.build_index(chunks, embeddings)
+
+        self.assertEqual(len(self.collection.documents), 1)
+        self.assertEqual(
+            self.collection.documents[0]["generation"],
+            self.metadata.document["generation"],
+        )
 
     def test_search_uses_atlas_vector_search_and_similarity_threshold(self):
         self.metadata.document = {"_id": "active", "generation": "current", "count": 1}

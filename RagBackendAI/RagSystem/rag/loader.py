@@ -1,9 +1,13 @@
 # rag/loader.py — Dataset Loader
 # ─────────────────────────────────────────────────────────────
 import os
+from urllib.parse import urljoin
+
 import pdfplumber
 import pandas as pd
-from ..config import EXCEL_CACHE_FILE
+import requests
+
+from ..config import COMPANY_WEBSITE_URL, EXCEL_CACHE_FILE
 
 def load_dataset(pdf_dir: str, web_links_file: str) -> list[dict]:
     """
@@ -45,7 +49,10 @@ def load_dataset(pdf_dir: str, web_links_file: str) -> list[dict]:
                 "source": os.path.relpath(links_path, pdf_dir)
             })
 
-    # 3. Load New Data from Excel Cache (Dynamic Learning)
+    # 3. Load public company content from the KBTech website.
+    all_pages.extend(load_company_website(COMPANY_WEBSITE_URL))
+
+    # 4. Load New Data from Excel Cache (Dynamic Learning)
     if os.path.exists(EXCEL_CACHE_FILE):
         try:
             print(f"[RAG Loader] Loading learned data from {EXCEL_CACHE_FILE}")
@@ -62,6 +69,45 @@ def load_dataset(pdf_dir: str, web_links_file: str) -> list[dict]:
             print(f"[RAG Loader] Error loading Excel: {e}")
 
     return all_pages
+
+
+def load_company_website(website_url: str) -> list[dict]:
+    """Fetch the website's public, structured company knowledge documents."""
+    if not website_url:
+        return []
+
+    knowledge_url = urljoin(
+        website_url.rstrip("/") + "/", "company-knowledge.json"
+    )
+    response = requests.get(knowledge_url, timeout=60)
+    response.raise_for_status()
+    payload = response.json()
+    pages = payload.get("pages") if isinstance(payload, dict) else None
+    if not isinstance(pages, list) or not pages:
+        raise ValueError(
+            f"Company knowledge at {knowledge_url} must contain a non-empty pages list."
+        )
+
+    documents = []
+    for item in pages:
+        if not isinstance(item, dict):
+            raise ValueError(f"Invalid company knowledge entry at {knowledge_url}.")
+        title = item.get("title")
+        content = item.get("content")
+        if not isinstance(title, str) or not title.strip():
+            raise ValueError(f"Company knowledge entry at {knowledge_url} has no title.")
+        if not isinstance(content, str) or not content.strip():
+            raise ValueError(
+                f"Company knowledge entry '{title}' at {knowledge_url} has no content."
+            )
+        documents.append({
+            "page": title.strip(),
+            "text": _clean_text(content),
+            "source": knowledge_url,
+        })
+
+    print(f"[RAG Loader] Loaded {len(documents)} company pages from {knowledge_url}")
+    return documents
 
 def load_pdf(pdf_path: str, source_name: str) -> list[dict]:
     pages = []

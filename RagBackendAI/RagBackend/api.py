@@ -15,6 +15,7 @@ if RAG_SYSTEM_PATH not in sys.path:
 
 from RagSystem.rag.pipeline import RAGPipeline
 from RagSystem.llm import get_response_with_failover
+from RagSystem.prompt_builder import COMPANY_SYSTEM_PROMPT, SYSTEM_PROMPT
 
 # Global Pipeline Instance (Lazy Loading)
 _pipeline = None
@@ -63,9 +64,12 @@ def chat_with_rag(request):
         user_message = data.get('message')
         history = data.get('history', []) # List of {"role": "user/assistant", "content": "..."}
         user_id = data.get('user_id')
+        answer_mode = data.get('answer_mode', 'aquaculture')
 
         if not user_message:
             return JsonResponse({'error': 'Message is required'}, status=400)
+        if answer_mode not in ('aquaculture', 'company'):
+            return JsonResponse({'error': 'Invalid answer mode'}, status=400)
 
         pipeline = get_rag_resources()
         api_keys = configured_groq_keys()
@@ -81,7 +85,10 @@ def chat_with_rag(request):
         reply, error = get_response_with_failover(
             api_keys=api_keys,
             conversation=conversation,
-            rag_results=rag_results
+            rag_results=rag_results,
+            system_prompt=(
+                COMPANY_SYSTEM_PROMPT if answer_mode == 'company' else SYSTEM_PROMPT
+            ),
         )
 
         if error:

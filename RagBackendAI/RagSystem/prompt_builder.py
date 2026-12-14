@@ -18,11 +18,20 @@ Only answer aquaculture and closely related farm questions. For unrelated topics
 Do not use long introductions, dense scientific explanations, tables, bullet lists, or numbered plans unless the user specifically asks for them. Always finish with this exact sentence:
 “This information is general guidance based on aquaculture standards. For advice specific to your farm, consult a local fisheries officer or aquatic veterinarian.”"""
 
-def build_api_messages(conversation: list, rag_results: list = None) -> list:
+COMPANY_SYSTEM_PROMPT = """You are the KBTech PVT. LTD. website assistant. Answer questions about the company, its history, directors, team, mission, services and website using only the supplied KBTech website evidence.
+
+Be clear, helpful and factual. Include useful details when the user asks for an explanation. For service-availability questions, answer yes or no directly, then explain the service and how to get help in 3–5 sentences when the evidence supports it. Do not invent company facts, professional qualifications, promises, contact details or services. If the website evidence says a service is available, state that directly. If the evidence does not contain the answer, say that the information is not available on the KBTech website and direct the user to the Contact us page. You may answer public company information to visitors; do not provide personalised fish-disease diagnosis or treatment in this mode."""
+
+
+def build_api_messages(
+    conversation: list,
+    rag_results: list = None,
+    system_prompt: str = SYSTEM_PROMPT,
+) -> list:
     """
     Assembles the messages for the Groq API.
     """
-    messages = [{"role": "system", "content": SYSTEM_PROMPT}]
+    messages = [{"role": "system", "content": system_prompt}]
 
     if rag_results:
         rag_ctx = format_rag_context(rag_results)
@@ -35,8 +44,8 @@ def format_rag_context(results: list[dict]) -> str:
     if not results:
         return ""
 
-    lines = ["[FISH AQUAFARMING KNOWLEDGE BASE — Retrieved Evidence]"]
-    lines.append("Use the following official records to answer the query.\n")
+    lines = ["[RETRIEVED KNOWLEDGE BASE EVIDENCE]"]
+    lines.append("Use the following source material to answer the query.\n")
 
     for i, r in enumerate(results, 1):
         source = r.get('source', 'Unknown')

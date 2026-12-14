@@ -23,17 +23,13 @@ FISH_TOPIC_WORDS = {
 }
 
 COMPANY_TOPIC_WORDS = {
-    'kbtech', 'company', 'director', 'directors', 'founder', 'founded',
-    'team', 'website', 'websites', 'page', 'pages', 'contact', 'workspace',
-    'account', 'sign in', 'sign up', 'login', 'register',
-    'medicine manufacturing', 'arpan', 'kaushik', 'lokenath', 'sayan',
+    'kbtech', 'company', 'company profile', 'director', 'directors', 'founder',
+    'founders', 'founded', 'founding', 'leadership', 'mission', 'history',
+    'business', 'services', 'service', 'team', 'website', 'websites', 'page',
+    'pages', 'contact', 'workspace', 'account', 'sign in', 'sign up', 'login', 'register',
+    'medicine manufacturing', 'fish doctor', 'fish doctors', 'doctor', 'doctors',
+    'arindam', 'suchandra', 'arpan', 'kaushik', 'lokenath', 'sayan',
 }
-
-COMPANY_TEAM = (
-    'KBTech’s AI/ML and web-development team includes Arpan Patra, Kaushik Das, '
-    'Lokenath Banarjee and Sayan. The team builds and maintains the website, '
-    'workspace, digital services and AI-supported aquaculture tools.'
-)
 
 WEBSITE_OVERVIEW = (
     "KBTech PVT. LTD. is an aquafarming and aquascience company established in 2021. "
@@ -64,25 +60,12 @@ def requires_sign_in(message):
 
 
 def public_company_reply(message):
-    """Answer public website questions without invoking the private RAG system."""
-    text = message.lower()
+    """Provide a brief visitor response for questions not sent to company RAG."""
     if requires_sign_in(message):
         return (
             "Fish-farming and aquaculture guidance is available to signed-in users. "
             "Please sign in or create an account to ask this question."
         )
-    if any(word in text for word in ('founder', 'founded', 'arindam', 'director', 'suchandra')):
-        return (
-            'KBTech PVT. LTD. was established in 2021 by Arindam Mondal. '
-            'The company directors are Arindam Mondal and Suchandra Mondal. '
-            'Their vision is to support fish farmers through research, practical fish-health guidance, aquafarming support and responsible growth.'
-        )
-    if any(word in text for word in ('team', 'website', 'ai/ml', 'ai ', 'server', 'developer', 'developers', 'arpan', 'kaushik', 'lokenath', 'sayan')):
-        return COMPANY_TEAM
-    if any(word in text for word in ('contact', 'email', 'partner', 'partnership')):
-        return 'You can use the Contact us page to send KBTech a question, partnership idea or aquaculture requirement.'
-    if any(word in text for word in ('workspace', 'account', 'sign in', 'sign up', 'login', 'register')):
-        return 'Open Workspace or select Sign in in the navigation. Choose Create account to get access to the KBTech workspace.'
     return WEBSITE_OVERVIEW + '\n\nFor personal fish-farming, disease or treatment guidance, please sign in or create an account.'
 
 
@@ -102,6 +85,33 @@ def get_current_season():
         return "Monsoon"
     else:
         return "Winter"
+
+
+def forward_chat_to_rag(user_message, history, user_id, answer_mode, access):
+    response = requests.post(
+        f"{RAG_BACKEND_URL}/api/chat/",
+        json={
+            'message': user_message,
+            'history': history,
+            'user_id': user_id,
+            'answer_mode': answer_mode,
+        },
+        timeout=30
+    )
+    if response.status_code != 200:
+        return JsonResponse({'error': 'RAG Backend error'}, status=response.status_code)
+
+    payload = response.json()
+    payload['access'] = access
+    if user_id:
+        db = get_database()
+        now = datetime.utcnow()
+        db.chat_messages.insert_many([
+            {'user_id': str(user_id), 'role': 'user', 'content': user_message, 'created_at': now},
+            {'user_id': str(user_id), 'role': 'assistant', 'content': payload.get('reply', ''), 'created_at': now},
+        ])
+    return JsonResponse(payload)
+
 
 @csrf_exempt
 @api_view(['POST'])
@@ -123,41 +133,34 @@ def ai_chat_proxy(request):
             return JsonResponse({'error': 'History must be a list.'}, status=400)
         history = history[-20:]
 
-        # Do not send guest questions to RAG. This avoids exposing farm advice
-        # without an account and keeps public replies grounded in website data.
-        if not user_id:
-            access = 'sign_in_required' if requires_sign_in(user_message) else 'public'
+        # Guests can access company information, but farm guidance requires sign-in.
+        if not user_id and requires_sign_in(user_message):
             return JsonResponse({
                 'reply': public_company_reply(user_message),
-                'access': access,
+                'access': 'sign_in_required',
             })
 
-        # The RAG prompt is intentionally aquaculture-only; answer company
-        # questions from published website information instead.
         if is_company_question(user_message):
+            return forward_chat_to_rag(
+                user_message,
+                history,
+                user_id,
+                answer_mode='company',
+                access='member' if user_id else 'public',
+            )
+        if not user_id:
             return JsonResponse({
                 'reply': public_company_reply(user_message),
-                'access': 'member',
+                'access': 'public',
             })
 
-        response = requests.post(
-            f"{RAG_BACKEND_URL}/api/chat/",
-            json={'message': user_message, 'history': history, 'user_id': user_id},
-            timeout=30
+        return forward_chat_to_rag(
+            user_message,
+            history,
+            user_id,
+            answer_mode='aquaculture',
+            access='member',
         )
-
-        if response.status_code != 200:
-            return JsonResponse({'error': 'RAG Backend error'}, status=response.status_code)
-
-        payload = response.json()
-        if user_id:
-            db = get_database()
-            now = datetime.utcnow()
-            db.chat_messages.insert_many([
-                {'user_id': str(user_id), 'role': 'user', 'content': user_message, 'created_at': now},
-                {'user_id': str(user_id), 'role': 'assistant', 'content': payload.get('reply', ''), 'created_at': now},
-            ])
-        return JsonResponse(payload)
 
     except Exception as e:
         return JsonResponse({'error': mongo_error_message(e)}, status=500)

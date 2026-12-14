@@ -50,6 +50,11 @@ const FAQS = [
     a: "The directors of KBTech PVT. LTD. are Arindam Mondal and Suchandra Mondal.",
   },
   {
+    cat: "Aquaculture",
+    q: "Are fish doctors available at KBTech?",
+    a: "Yes. Fish doctors and fish-health experts are available at KBTech to guide farmers on fish-health concerns and aquafarm management. They can help you understand the issue and consider informed next steps for healthier stock and sustainable farm productivity; results depend on farm conditions and are not guaranteed. For direct help, contact Arindam Mondal through the Contact us form with a valid email address and describe your concern. The website assistant offers general information only and cannot diagnose individual fish or prescribe treatment.",
+  },
+  {
     cat: "Company",
     q: "How can I contact the team?",
     a: "Use the Contact us page to share your question, partnership idea or aquaculture requirement with KBTech.",

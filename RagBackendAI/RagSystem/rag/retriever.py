@@ -81,6 +81,9 @@ def build_index(chunks: list[dict], embeddings: np.ndarray) -> faiss.Index | Col
             {"_id": "active", "generation": generation, "count": len(documents)},
             upsert=True,
         )
+        active = metadata.find_one({"_id": "active"})
+        if active and active["generation"] == generation:
+            collection.delete_many({"generation": {"$ne": generation}})
         print(
             f"[RAG Retriever] Stored {len(documents)} vectors in "
             f"MongoDB collection {RAG_MONGODB_COLLECTION}"

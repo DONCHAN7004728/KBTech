@@ -61,9 +61,9 @@ export default function ContactForm() {
           Questions, ideas or <span className="text-emerald">feedback?</span>
         </h2>
         <p className="mt-6 max-w-md leading-relaxed text-pretty text-ink/60">
-          Our fish-health team can help you make informed decisions about fish health and farm management, supporting
-          healthier stock and sustainable farm returns. Results depend on your farm conditions, so guidance cannot
-          guarantee a particular profit.
+          Yes, fish doctors and fish-health experts are available at KBTech to guide farmers on fish-health concerns
+          and aquafarm management. They can help you understand the issue and consider informed next steps for healthier
+          stock and sustainable farm productivity. Results depend on farm conditions, so no profit or outcome is guaranteed.
         </p>
         <p className="mt-4 max-w-md leading-relaxed text-pretty text-ink/60">
           To contact Arindam Mondal, use this form, enter a correct email address and mention his name in your message.
