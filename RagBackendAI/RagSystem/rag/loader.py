@@ -94,16 +94,31 @@ def load_company_website(website_url: str) -> list[dict]:
             raise ValueError(f"Invalid company knowledge entry at {knowledge_url}.")
         title = item.get("title")
         content = item.get("content")
+        page_path = item.get("path")
         if not isinstance(title, str) or not title.strip():
             raise ValueError(f"Company knowledge entry at {knowledge_url} has no title.")
         if not isinstance(content, str) or not content.strip():
             raise ValueError(
                 f"Company knowledge entry '{title}' at {knowledge_url} has no content."
             )
+        if page_path is not None and (
+            not isinstance(page_path, str)
+            or not page_path.startswith("/")
+            or page_path.startswith("//")
+        ):
+            raise ValueError(
+                f"Company knowledge entry '{title}' at {knowledge_url} "
+                "has an invalid page path."
+            )
+        page_source = (
+            urljoin(website_url.rstrip("/") + "/", page_path.lstrip("/"))
+            if page_path
+            else knowledge_url
+        )
         documents.append({
             "page": title.strip(),
             "text": _clean_text(content),
-            "source": knowledge_url,
+            "source": page_source,
         })
 
     print(f"[RAG Loader] Loaded {len(documents)} company pages from {knowledge_url}")

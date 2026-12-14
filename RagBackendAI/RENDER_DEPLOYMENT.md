@@ -54,11 +54,18 @@ configured collection, using the configured index name, with this definition
 The RAG build command fetches company facts from
 `COMPANY_WEBSITE_URL` (defaults to `https://kbtech-3.onrender.com/`) at
 `/company-knowledge.json`, then rebuilds the vector store with the fish and
-company content. Deploy the frontend first so this public JSON file is
-available, then deploy the RAG service to refresh its index. The frontend source
-for this document is `Frontend/public/company-knowledge.json`. MongoDB rebuilds
-publish a complete new generation before removing prior generations. Do not
-configure public Google Drive FAISS files for this mode.
+company content. The feed contains route-specific content for the public home,
+About, FAQs, Contact us, Sign in, Create account, Forgot password and
+Workspace pages. Each record's `path` is used as its RAG source URL.
+
+The website is a client-rendered React SPA: direct HTTP requests to routes can
+return 404 and the site does not publish a sitemap. The public JSON feed is
+therefore the crawlable export of the page content; keep it synchronized with
+the public website when pages change. Deploy the frontend first so this public
+JSON file is available, then deploy the RAG service to fetch it and rebuild the
+index. The feed source is `Frontend/public/company-knowledge.json`. MongoDB
+rebuilds publish a complete new generation before removing prior generations.
+Do not configure public Google Drive FAISS files for this mode.
 
 To load a prebuilt vector store from Google Drive instead of rebuilding it,
 upload `index.faiss` and `chunks.pkl` from the same index build. Set both files

@@ -13,8 +13,8 @@ class CompanyWebsiteLoaderTests(unittest.TestCase):
         response = Mock()
         response.json.return_value = {
             "pages": [
-                {"title": "Company overview", "content": "KBTech company details."},
-                {"title": "Leadership", "content": "The directors are Arindam and Suchandra."},
+                {"path": "/", "title": "Company overview", "content": "KBTech company details."},
+                {"path": "/about", "title": "Leadership", "content": "The directors are Arindam and Suchandra."},
             ]
         }
         get.return_value = response
@@ -29,8 +29,9 @@ class CompanyWebsiteLoaderTests(unittest.TestCase):
         self.assertIn("Arindam", pages[1]["text"])
         self.assertEqual(
             pages[0]["source"],
-            "https://kbtech.example/company-knowledge.json",
+            "https://kbtech.example/",
         )
+        self.assertEqual(pages[1]["source"], "https://kbtech.example/about")
 
     @patch("RagSystem.rag.loader.requests.get")
     def test_rejects_empty_or_invalid_company_knowledge(self, get):
@@ -39,6 +40,23 @@ class CompanyWebsiteLoaderTests(unittest.TestCase):
         get.return_value = response
 
         with self.assertRaisesRegex(ValueError, "non-empty pages list"):
+            loader.load_company_website("https://kbtech.example/")
+
+    @patch("RagSystem.rag.loader.requests.get")
+    def test_rejects_external_page_sources(self, get):
+        response = Mock()
+        response.json.return_value = {
+            "pages": [
+                {
+                    "path": "//example.org/private",
+                    "title": "External page",
+                    "content": "This page must not be attributed to KBTech.",
+                }
+            ]
+        }
+        get.return_value = response
+
+        with self.assertRaisesRegex(ValueError, "invalid page path"):
             loader.load_company_website("https://kbtech.example/")
 
     @patch("RagSystem.rag.loader.requests.get")
@@ -71,8 +89,20 @@ class CompanyWebsiteLoaderTests(unittest.TestCase):
         knowledge = json.loads(knowledge_path.read_text(encoding="utf-8"))
         content = " ".join(page["content"] for page in knowledge["pages"]).lower()
 
-        self.assertIn("fish doctors", content)
-        self.assertIn("available at kbtech to guide", content)
+        self.assertIn("are fish doctors available at kbtech? yes", content)
+        self.assertIn("fish-health experts are available to guide farmers", content)
+
+    def test_public_website_feed_covers_the_public_site_pages(self):
+        knowledge_path = (
+            Path(__file__).resolve().parents[2]
+            / "Frontend"
+            / "public"
+            / "company-knowledge.json"
+        )
+        knowledge = json.loads(knowledge_path.read_text(encoding="utf-8"))
+        paths = {page["path"] for page in knowledge["pages"]}
+
+        self.assertTrue({"/", "/about", "/faqs", "/contact", "/login", "/register", "/forgot-password", "/workspace"} <= paths)
 
 
 if __name__ == "__main__":

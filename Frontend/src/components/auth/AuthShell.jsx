@@ -17,8 +17,8 @@ export default function AuthShell({ mode, children }) {
         aria-hidden="true"
       />
 
-      <div className="pop-in relative mx-auto grid max-w-5xl overflow-hidden rounded-[28px] bg-paper shadow-[0_60px_140px_-40px_rgba(0,0,0,0.8)] md:grid-cols-[0.9fr_1.1fr]">
-        <aside className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#e8f6ee] via-sage to-[#bfe9d3] p-8 md:p-10">
+      <div className="pop-in relative mx-auto grid w-full max-w-2xl overflow-hidden rounded-[28px] bg-paper shadow-[0_60px_140px_-40px_rgba(0,0,0,0.8)] lg:max-w-5xl lg:grid-cols-[0.9fr_1.1fr]">
+        <aside className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-[#e8f6ee] via-sage to-[#bfe9d3] p-8 lg:flex lg:p-10">
           <div
             className="pointer-events-none absolute -right-24 -bottom-24 size-80 rounded-full border border-emerald/20"
             aria-hidden="true"
@@ -45,7 +45,7 @@ export default function AuthShell({ mode, children }) {
           </p>
         </aside>
 
-        <div className="relative p-7 sm:p-10 md:p-12">
+        <div className="relative p-6 sm:p-10 md:p-12">
           <button
             type="button"
             onClick={() => navigate("/")}
