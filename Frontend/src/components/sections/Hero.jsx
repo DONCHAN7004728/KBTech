@@ -21,7 +21,18 @@ export default function Hero() {
         className="relative border-y border-cream/10 py-3 font-mono text-[11px] tracking-[0.3em] text-cream/45 uppercase"
       />
 
-      <div className="relative mx-auto grid grid-cols-1 max-w-7xl gap-10 px-5 pt-12 sm:gap-14 sm:pt-14 md:px-8 md:pt-20 lg:grid-cols-12 lg:items-center lg:gap-8 xl:gap-10">
+      <div className="relative mx-auto max-w-7xl px-5 md:px-8">
+        <ul className="pop-in flex flex-wrap gap-x-6 gap-y-2 py-4 text-sm text-cream/55" style={{ animationDelay: "120ms" }}>
+          {["Established in 2021", "Research and technology led", "Built for sustainable growth"].map((s) => (
+            <li key={s} className="flex items-center gap-2">
+              <Check className="size-4 text-mint" aria-hidden="true" />
+              {s}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="relative mx-auto grid grid-cols-1 max-w-7xl gap-10 px-5 pt-8 sm:gap-14 sm:pt-10 md:px-8 md:pt-14 lg:grid-cols-12 lg:items-center lg:gap-8 xl:gap-10">
         <div className="min-w-0 lg:col-span-5">
           <p className="pop-in flex items-center gap-2.5 font-mono text-xs tracking-[0.2em] text-cream/60 uppercase">
             <span className="relative flex size-2">
@@ -67,15 +78,6 @@ export default function Hero() {
               Talk to our team
             </button>
           </div>
-
-          <ul className="pop-in mt-8 grid gap-x-4 gap-y-2 text-sm text-cream/55 min-[390px]:grid-cols-2 sm:mt-9 sm:flex sm:flex-wrap sm:gap-x-6" style={{ animationDelay: "460ms" }}>
-            {["Established in 2021", "Research and technology led", "Built for sustainable growth"].map((s) => (
-              <li key={s} className="flex items-center gap-2">
-                <Check className="size-4 text-mint" aria-hidden="true" />
-                {s}
-              </li>
-            ))}
-          </ul>
         </div>
 
         <div className="pop-in min-w-0 lg:col-span-7" style={{ animationDelay: "300ms" }}>

@@ -21,9 +21,11 @@ export default function HeroAnimation() {
       <div className="bg-ink">
         <video
           className="block aspect-video w-full bg-ink object-contain"
-          controls
+          autoPlay
+          muted
+          loop
           playsInline
-          preload="metadata"
+          preload="auto"
           aria-label="KBTech aquafarm product video"
         >
           <source src="/aquafarm-signals.mp4" type="video/mp4" />
