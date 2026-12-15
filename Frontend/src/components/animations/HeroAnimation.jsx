@@ -1,169 +1,56 @@
-import { UploadCloud, Database } from "lucide-react";
-import PipelineFrame from "./PipelineFrame.jsx";
-import { Arrow, DocPage, FileCard, StageCaption, VectorCells, clamp, ease, makeVector, seg } from "./primitives.jsx";
-
-const STAGES = [
-  { label: "Observe", duration: 3000 },
-  { label: "Water", duration: 2600 },
-  { label: "Fish health", duration: 3600 },
-  { label: "Analyse", duration: 3400 },
-  { label: "AI guidance", duration: 4200 },
-];
-
-const EXTRACTED =
-  "Healthy fish depend on stable water quality, appropriate feeding and regular observation. Track water conditions, monitor feeding response and watch for changes in fish behaviour to support timely farm decisions.";
-
-const CHUNKS = [
-  { text: "Healthy fish depend on stable water quality and regular observation.", color: "#5ff2b0" },
-  { text: "Track water conditions and monitor fish behaviour for early changes.", color: "#f2b54a" },
-  { text: "Check feeding response and note changes in appetite or movement.", color: "#8fb8ff" },
-  { text: "Use field records to guide careful, gradual farm decisions.", color: "#f59ec0" },
-];
-
-function Upload({ t }) {
-  const drop = ease(seg(t, 0, 0.35));
-  const progress = seg(t, 0.35, 0.95);
-  return (
-    <div className="flex h-full flex-col items-center justify-center px-6">
-      <div className="relative flex w-full max-w-md flex-col items-center rounded-3xl border-2 border-dashed border-mint/40 bg-mint/[0.03] px-6 py-10">
-        <UploadCloud className="size-9 text-mint" aria-hidden="true" />
-        <p className="mt-3 text-sm text-cream/60">Add pond observations to start</p>
-        <FileCard
-          name="pond-observations.csv"
-          meta={`2.4 MB · ${Math.round(progress * 100)}% uploaded`}
-          className="mt-6 w-full max-w-xs"
-          style={{ transform: `translateY(${(1 - drop) * -90}px)`, opacity: drop }}
-        />
-        <div className="mt-4 h-1 w-full max-w-xs overflow-hidden rounded-full bg-cream/10">
-          <div className="h-full rounded-full bg-mint" style={{ width: `${progress * 100}%` }} />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Display({ t }) {
-  return (
-    <div className="flex h-full items-center justify-center gap-6 px-6 pt-10">
-      <div className="w-40 sm:w-52" style={{ transform: `scale(${0.9 + ease(t) * 0.1})` }}>
-        <DocPage t={t} />
-      </div>
-      <div className="hidden w-48 space-y-3 sm:block">
-        {["12 pages", "4,812 words", "English · Bengali", "Scanned: no"].map((s, i) => (
-          <p
-            key={s}
-            className="rounded-lg border border-cream/10 bg-ink-3 px-3 py-2 font-mono text-[11px] text-cream/70"
-            style={{ opacity: seg(t, 0.2 + i * 0.12, 0.4 + i * 0.12) }}
-          >
-            {s}
-          </p>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function Extract({ t }) {
-  const chars = Math.floor(seg(t, 0.1, 0.95) * EXTRACTED.length);
-  return (
-    <div className="flex h-full items-center justify-center gap-4 px-5 pt-10 sm:gap-6">
-      <div className="w-28 shrink-0 sm:w-44">
-        <DocPage scan={(t * 2) % 1 > 0.5 ? 2 - ((t * 2) % 1) * 2 : ((t * 2) % 1) * 2} />
-      </div>
-      <Arrow className="hidden sm:block" />
-      <div className="h-56 w-full max-w-xs overflow-hidden rounded-xl border border-cream/10 bg-ink p-4 font-mono text-[11px] leading-relaxed text-mint-soft sm:text-xs">
-        <p className="mb-2 text-[10px] tracking-widest text-cream/40 uppercase">extracted.txt</p>
-        <p className={t < 0.98 ? "caret" : ""}>{EXTRACTED.slice(0, chars)}</p>
-      </div>
-    </div>
-  );
-}
-
-function Chunk({ t }) {
-  return (
-    <div className="flex h-full flex-col items-center justify-center gap-2.5 px-5 pt-10">
-      {CHUNKS.map((c, i) => {
-        const p = ease(seg(t, i * 0.18, i * 0.18 + 0.3));
-        return (
-          <div key={i} className="flex w-full max-w-lg items-center gap-3" style={{ opacity: p, transform: `translateX(${(1 - p) * -30}px)` }}>
-            <span className="w-14 shrink-0 font-mono text-[10px] text-cream/40">chunk_{i + 1}</span>
-            <p
-              className="flex-1 rounded-lg border-l-4 bg-ink-3 px-3 py-2.5 text-xs text-cream/80 sm:text-sm"
-              style={{ borderColor: c.color }}
-            >
-              {c.text}
-            </p>
-          </div>
-        );
-      })}
-      <p className="mt-2 font-mono text-[10px] tracking-wider text-cream/40 uppercase" style={{ opacity: seg(t, 0.75, 0.9) }}>
-        512 tokens · 64 token overlap
-      </p>
-    </div>
-  );
-}
-
-function Embed({ t }) {
-  const stored = Math.round(seg(t, 0.55, 0.95) * 128);
-  return (
-    <div className="flex h-full flex-col items-center justify-center gap-5 px-5 pt-10 sm:flex-row sm:gap-6">
-      <div className="space-y-2.5">
-        {CHUNKS.map((c, i) => {
-          const p = seg(t, i * 0.1, i * 0.1 + 0.35);
-          return (
-            <div key={i} className="flex items-center gap-2 sm:gap-3">
-              <span className="size-2.5 shrink-0 rounded-full" style={{ background: c.color }} />
-              <VectorCells values={makeVector(i + 3, 12)} revealed={p} size="sm" />
-              <span className="hidden font-mono text-[10px] text-cream/40 md:inline" style={{ opacity: p }}>
-                [{makeVector(i + 3, 3).join(", ")}, …]
-              </span>
-            </div>
-          );
-        })}
-      </div>
-      <Arrow className="hidden sm:block" />
-      <div
-        className="flex items-center gap-3 rounded-2xl border border-mint/30 bg-mint/5 px-5 py-4"
-        style={{ opacity: clamp(seg(t, 0.4, 0.6)) }}
-      >
-        <span className="relative grid size-11 place-items-center rounded-xl bg-mint text-ink">
-          <Database className="size-5" aria-hidden="true" />
-        </span>
-        <div>
-          <p className="text-sm font-semibold text-cream">AI model insight</p>
-          <p className="font-mono text-[11px] text-mint tabular-nums">{stored} / 128 signals assessed</p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-const SCENES = [
-  { C: Upload, eyebrow: "01 · Observe", title: "Pond observations enter the model" },
-  { C: Display, eyebrow: "02 · Water", title: "Review the conditions around fish" },
-  { C: Extract, eyebrow: "03 · Fish health", title: "Important signals are highlighted" },
-  { C: Chunk, eyebrow: "04 · Analyse", title: "Connect feeding, water and stock" },
-  { C: Embed, eyebrow: "05 · AI guidance", title: "The model finds useful patterns" },
-];
+const STAGES = ["Observe", "Water", "Fish health", "Analyse", "AI guidance"];
 
 export default function HeroAnimation() {
   return (
-    <div className="hero-animation mx-auto w-full min-w-0 max-w-2xl xl:ml-auto xl:max-w-none">
-      <PipelineFrame
-      title="KBTech / aquafarm signals"
-      stages={STAGES}
-      label="Animated walkthrough: farm observations are gathered, fish and water signals are analysed, and KBTech's AI model provides practical guidance."
+    <figure
+      aria-label="KBTech aquafarm signals video"
+      className="hero-animation mx-auto w-full min-w-0 max-w-2xl overflow-hidden rounded-[22px] border border-cream/10 bg-ink-2/90 text-cream shadow-[0_40px_120px_-40px_rgba(0,0,0,0.55)] xl:ml-auto xl:max-w-none"
     >
-      {(stage, t) => {
-        const { C, eyebrow, title } = SCENES[stage];
-        return (
-          <div key={stage} className="fade-in absolute inset-0">
-            <StageCaption eyebrow={eyebrow} title={title} />
-            <C t={t} />
-          </div>
-        );
-      }}
-      </PipelineFrame>
-    </div>
+      <div className="flex items-center gap-3 border-b border-cream/10 px-4 py-3">
+        <span className="flex gap-1.5" aria-hidden="true">
+          <span className="size-2.5 rounded-full bg-[#ff6159]" />
+          <span className="size-2.5 rounded-full bg-[#ffbd2e]" />
+          <span className="size-2.5 rounded-full bg-[#28c941]" />
+        </span>
+        <span className="truncate font-mono text-[11px] tracking-[0.18em] text-cream/45 uppercase">
+          KBTech / aquafarm signals
+        </span>
+        <span className="ml-auto shrink-0 font-mono text-[11px] tabular-nums text-cream/45">01 / 05</span>
+      </div>
+
+      <div className="bg-ink">
+        <video
+          className="block aspect-video w-full bg-ink object-contain"
+          controls
+          playsInline
+          preload="metadata"
+          aria-label="KBTech aquafarm product video"
+        >
+          <source src="/aquafarm-signals.mp4" type="video/mp4" />
+          Your browser does not support embedded video.
+        </video>
+      </div>
+
+      <figcaption className="border-t border-cream/10 px-4 py-4 sm:px-5">
+        <p className="font-mono text-[10px] tracking-[0.16em] text-mint uppercase">Step 1: Observe · 01 / Observe</p>
+        <h2 className="mt-2 text-base font-semibold tracking-tight text-cream sm:text-lg">
+          Pond observations enter the model
+        </h2>
+        <p className="mt-1.5 text-sm leading-relaxed text-cream/60">Add pond observations to start</p>
+        <div className="mt-4 flex flex-wrap gap-2" aria-label="Aquafarm signal stages">
+          {STAGES.map((stage, index) => (
+            <span
+              key={stage}
+              className={`rounded-full border px-3 py-1.5 font-mono text-[10px] tracking-wide uppercase ${
+                index === 0 ? "border-mint/40 bg-mint text-ink" : "border-cream/10 text-cream/50"
+              }`}
+            >
+              {stage}
+            </span>
+          ))}
+        </div>
+        <p className="sr-only">PDF: pond-observations.csv, 2.4 MB · 44% uploaded</p>
+      </figcaption>
+    </figure>
   );
 }
