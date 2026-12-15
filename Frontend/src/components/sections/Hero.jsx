@@ -1,9 +1,6 @@
 import { ArrowUpRight, Check, Play } from "lucide-react";
-import Marquee from "../Marquee.jsx";
 import HeroAnimation from "../animations/HeroAnimation.jsx";
 import { useUI } from "../../context/UIContext.jsx";
-
-const TICKER = ["Since 2021", "Fish health", "Aquafarm", "Research", "Medicine initiatives", "AI/ML", "Aquascience"];
 
 export default function Hero() {
   const { openWorkspace, openChat } = useUI();
@@ -16,12 +13,7 @@ export default function Hero() {
         aria-hidden="true"
       />
 
-      <Marquee
-        items={TICKER}
-        className="relative border-y border-cream/10 py-3 font-mono text-[11px] tracking-[0.3em] text-cream/45 uppercase"
-      />
-
-      <div className="relative mx-auto grid grid-cols-1 max-w-7xl gap-10 px-5 pt-12 sm:gap-14 sm:pt-14 md:px-8 md:pt-20 lg:grid-cols-12 lg:items-center lg:gap-8 xl:gap-10">
+      <div className="relative mx-auto grid grid-cols-1 max-w-7xl gap-10 px-5 pt-8 sm:gap-14 sm:pt-10 md:px-8 md:pt-14 lg:grid-cols-12 lg:items-center lg:gap-8 xl:gap-10">
         <div className="min-w-0 lg:col-span-5">
           <p className="pop-in flex items-center gap-2.5 font-mono text-xs tracking-[0.2em] text-cream/60 uppercase">
             <span className="relative flex size-2">
