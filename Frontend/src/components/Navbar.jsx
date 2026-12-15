@@ -80,6 +80,11 @@ export default function Navbar() {
             </NavLink>
           </li>
           <li>
+            <NavLink to="/dashboard" className={navClass}>
+              Dashboard
+            </NavLink>
+          </li>
+          <li>
             <button
               type="button"
               onClick={openWorkspace}
@@ -188,6 +193,7 @@ export default function Navbar() {
           <ul className="flex flex-col">
             {[
               { to: "/", label: "Home" },
+              { to: "/dashboard", label: "Dashboard" },
               { action: openWorkspace, label: "Workspace", badge: true },
               { to: "/about", label: "About us" },
               { to: "/contact", label: "Contact us" },

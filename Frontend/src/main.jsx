@@ -1,4 +1,4 @@
-import { StrictMode } from "react";
+import { lazy, StrictMode, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import "./index.css";
@@ -16,6 +16,8 @@ import NotFound from "./pages/NotFound.jsx";
 import { AuthProvider } from "./context/AuthContext.jsx";
 import { UIProvider } from "./context/UIContext.jsx";
 
+const WeatherDashboard = lazy(() => import("./pages/WeatherDashboard.jsx"));
+
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
@@ -30,7 +32,14 @@ createRoot(document.getElementById("root")).render(
               <Route path="login" element={<Login />} />
               <Route path="forgot-password" element={<ForgotPassword />} />
               <Route path="register" element={<Register />} />
-              <Route path="dashboard" element={<Workspace />} />
+              <Route
+                path="dashboard"
+                element={
+                  <Suspense fallback={<div className="min-h-dvh bg-cream p-8 text-ink" role="status">Loading weather dashboard…</div>}>
+                    <WeatherDashboard />
+                  </Suspense>
+                }
+              />
               <Route path="workspace" element={<Workspace />} />
               <Route path="*" element={<NotFound />} />
             </Route>

@@ -40,6 +40,11 @@
   }
 }
 
+.weather-dashboard {
+  --chart-1: var(--color-emerald);
+  --chart-2: var(--color-amber);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
