@@ -7,7 +7,7 @@ import ChatBot from "./ChatBot.jsx";
 import WorkspaceModal from "./WorkspaceModal.jsx";
 
 const AUTH_ROUTES = ["/login", "/register", "/forgot-password"];
-const DASHBOARD_ROUTES = ["/dashboard", "/workspace"];
+const DASHBOARD_ROUTES = ["/", "/dashboard", "/workspace"];
 
 export default function Layout() {
   const { pathname } = useLocation();
