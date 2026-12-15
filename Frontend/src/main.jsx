@@ -18,6 +18,14 @@ import { UIProvider } from "./context/UIContext.jsx";
 
 const WeatherDashboard = lazy(() => import("./pages/WeatherDashboard.jsx"));
 
+function WeatherDashboardPage() {
+  return (
+    <Suspense fallback={<div className="min-h-dvh bg-cream p-8 text-ink" role="status">Loading weather dashboard…</div>}>
+      <WeatherDashboard />
+    </Suspense>
+  );
+}
+
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
@@ -25,21 +33,15 @@ createRoot(document.getElementById("root")).render(
         <UIProvider>
           <Routes>
             <Route element={<Layout />}>
-              <Route index element={<App />} />
+              <Route index element={<WeatherDashboardPage />} />
+              <Route path="company" element={<App />} />
               <Route path="about" element={<About />} />
               <Route path="contact" element={<Contact />} />
               <Route path="faqs" element={<FAQs />} />
               <Route path="login" element={<Login />} />
               <Route path="forgot-password" element={<ForgotPassword />} />
               <Route path="register" element={<Register />} />
-              <Route
-                path="dashboard"
-                element={
-                  <Suspense fallback={<div className="min-h-dvh bg-cream p-8 text-ink" role="status">Loading weather dashboard…</div>}>
-                    <WeatherDashboard />
-                  </Suspense>
-                }
-              />
+              <Route path="dashboard" element={<WeatherDashboardPage />} />
               <Route path="workspace" element={<Workspace />} />
               <Route path="*" element={<NotFound />} />
             </Route>

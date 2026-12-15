@@ -75,7 +75,7 @@ export default function Navbar() {
 
         <ul className="hidden items-center gap-1 lg:flex">
           <li>
-            <NavLink to="/" end className={navClass}>
+            <NavLink to="/company" end className={navClass}>
               Home
             </NavLink>
           </li>
@@ -192,7 +192,7 @@ export default function Navbar() {
         >
           <ul className="flex flex-col">
             {[
-              { to: "/", label: "Home" },
+              { to: "/company", label: "Home" },
               { to: "/dashboard", label: "Dashboard" },
               { action: openWorkspace, label: "Workspace", badge: true },
               { to: "/about", label: "About us" },
